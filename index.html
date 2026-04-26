@@ -1,0 +1,1741 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>⚡ 해정이의 스피드런</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap');
+
+  :root {
+    --gold: #FFD700;
+    --gold2: #FFA500;
+    --silver: #C0C0C0;
+    --bronze: #CD7F32;
+    --emerald: #50C878;
+    --bg: #07070f;
+    --bg2: #0d0d18;
+    --bg3: #12121e;
+    --card: #0f0f1c;
+    --card2: #181828;
+    --border: #22223a;
+    --text: #e0e0f4;
+    --text2: #7070a0;
+    --cyan: #00d4ff;
+    --pink: #ff6bff;
+    --purple: #a855f7;
+    --neon-green: #39ff14;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+  body {
+    font-family: 'Noto Sans KR', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+  }
+
+  /* ─── Canvas Layers ─── */
+  #particleCanvas {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  #confettiCanvas {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9999;
+  }
+
+  /* ─── Floating Orbs ─── */
+  .orb {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(70px);
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.7;
+  }
+
+  .orb-1 {
+    width: 250px; height: 250px;
+    background: radial-gradient(circle, rgba(168,85,247,0.18), transparent 70%);
+    top: 5%; left: -10%;
+    animation: orbFloat1 9s ease-in-out infinite;
+  }
+
+  .orb-2 {
+    width: 200px; height: 200px;
+    background: radial-gradient(circle, rgba(0,212,255,0.15), transparent 70%);
+    top: 40%; right: -8%;
+    animation: orbFloat2 11s ease-in-out infinite;
+  }
+
+  .orb-3 {
+    width: 180px; height: 180px;
+    background: radial-gradient(circle, rgba(255,107,255,0.12), transparent 70%);
+    bottom: 15%; left: 5%;
+    animation: orbFloat3 7s ease-in-out infinite;
+  }
+
+  .orb-4 {
+    width: 140px; height: 140px;
+    background: radial-gradient(circle, rgba(255,215,0,0.1), transparent 70%);
+    bottom: 30%; right: 0%;
+    animation: orbFloat1 13s ease-in-out infinite reverse;
+  }
+
+  @keyframes orbFloat1 {
+    0%,100% { transform: translate(0,0) scale(1); }
+    33%  { transform: translate(15px,-40px) scale(1.1); }
+    66%  { transform: translate(-10px, 20px) scale(0.95); }
+  }
+  @keyframes orbFloat2 {
+    0%,100% { transform: translate(0,0) scale(1); }
+    50%  { transform: translate(-20px,-30px) scale(1.08); }
+  }
+  @keyframes orbFloat3 {
+    0%,100% { transform: translate(0,0) scale(1); }
+    40%  { transform: translate(25px,-20px) scale(1.05); }
+    80%  { transform: translate(-10px, 15px) scale(0.98); }
+  }
+
+  /* ─── Page Wrapper ─── */
+  .page-wrapper {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 430px;
+    padding: 0 14px 80px;
+    margin: 0 auto;
+  }
+
+  /* ─── Header ─── */
+  header {
+    text-align: center;
+    padding: 36px 0 28px;
+  }
+
+  .logo-badge {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    color: var(--gold);
+    background: rgba(255,215,0,0.08);
+    border: 1px solid rgba(255,215,0,0.35);
+    border-radius: 20px;
+    padding: 5px 14px;
+    margin-bottom: 16px;
+    text-transform: uppercase;
+    animation: badgePulse 2.5s ease-in-out infinite;
+  }
+
+  @keyframes badgePulse {
+    0%,100% { box-shadow: 0 0 8px rgba(255,215,0,0.25); }
+    50%      { box-shadow: 0 0 22px rgba(255,215,0,0.55), 0 0 40px rgba(255,165,0,0.2); }
+  }
+
+  h1 {
+    font-size: 30px;
+    font-weight: 900;
+    line-height: 1.2;
+    background: linear-gradient(135deg, #FFD700 0%, #FF8C00 25%, #FF6BFF 55%, #00d4ff 80%, #FFD700 100%);
+    background-size: 300% 300%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: rainbowShift 5s ease infinite, titleGlow 3s ease-in-out infinite;
+    margin-bottom: 10px;
+    letter-spacing: -0.5px;
+  }
+
+  @keyframes rainbowShift {
+    0%   { background-position: 0% 50%; }
+    50%  { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  @keyframes titleGlow {
+    0%,100% { filter: drop-shadow(0 0 12px rgba(255,180,0,0.35)) drop-shadow(0 0 30px rgba(255,0,200,0.1)); }
+    50%      { filter: drop-shadow(0 0 24px rgba(255,100,255,0.55)) drop-shadow(0 0 50px rgba(0,200,255,0.15)); }
+  }
+
+  .sub-title { color: var(--text2); font-size: 12px; letter-spacing: 1px; }
+
+  .divider {
+    width: 100px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #FFD700, #FF6BFF, #00d4ff, transparent);
+    background-size: 300% auto;
+    margin: 18px auto 0;
+    animation: dividerScroll 3s linear infinite;
+    border-radius: 1px;
+  }
+
+  @keyframes dividerScroll {
+    0%   { background-position: 0% center; }
+    100% { background-position: 300% center; }
+  }
+
+  /* ─── Tab Bar ─── */
+  .tab-bar {
+    display: flex;
+    gap: 4px;
+    background: var(--bg3);
+    border-radius: 14px;
+    padding: 4px;
+    margin-bottom: 20px;
+    border: 1px solid var(--border);
+  }
+
+  .tab-btn {
+    flex: 1;
+    padding: 10px 4px;
+    border-radius: 10px;
+    border: none;
+    background: transparent;
+    color: var(--text2);
+    font-size: 11px;
+    font-weight: 700;
+    font-family: 'Noto Sans KR', sans-serif;
+    cursor: pointer;
+    transition: all 0.25s;
+  }
+
+  .tab-btn.active {
+    background: var(--card2);
+    color: var(--text);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.5);
+  }
+
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; animation: fadeIn 0.25s ease; }
+
+  @keyframes fadeIn {
+    from { opacity:0; transform: translateY(-8px); }
+    to   { opacity:1; transform: none; }
+  }
+
+  /* ─── Section ─── */
+  .section { margin-bottom: 20px; }
+
+  .section-title {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--text2);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* ─── Card ─── */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 18px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 16px;
+    background: linear-gradient(135deg, rgba(255,255,255,0.025) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  /* ─── Inputs ─── */
+  .code-input {
+    width: 100%;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 13px 15px;
+    color: var(--text);
+    font-family: 'Courier New', monospace;
+    font-size: 13px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    resize: vertical;
+  }
+
+  .code-input:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(255,215,0,0.12), 0 0 20px rgba(255,215,0,0.08);
+  }
+
+  .code-input::placeholder { color: var(--text2); opacity: 0.6; }
+
+  .name-input {
+    width: 100%;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 13px 15px;
+    color: var(--text);
+    font-size: 14px;
+    font-family: 'Noto Sans KR', sans-serif;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  .name-input:focus {
+    border-color: var(--cyan);
+    box-shadow: 0 0 0 3px rgba(0,212,255,0.12), 0 0 20px rgba(0,212,255,0.08);
+  }
+
+  .name-input:disabled {
+    opacity: 0.75;
+    border-color: var(--purple);
+    cursor: not-allowed;
+    background: rgba(168,85,247,0.06);
+    box-shadow: 0 0 12px rgba(168,85,247,0.15);
+  }
+
+  .name-input::placeholder { color: var(--text2); opacity: 0.6; }
+
+  .nickname-locked-msg {
+    font-size: 11px;
+    color: var(--purple);
+    margin-top: 7px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    animation: lockGlow 2s ease-in-out infinite;
+  }
+
+  @keyframes lockGlow {
+    0%,100% { opacity: 0.8; }
+    50%      { opacity: 1; text-shadow: 0 0 10px rgba(168,85,247,0.6); }
+  }
+
+  /* ─── Buttons ─── */
+  .btn {
+    padding: 14px 18px;
+    border-radius: 12px;
+    border: none;
+    font-size: 14px;
+    font-weight: 700;
+    font-family: 'Noto Sans KR', sans-serif;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn::before {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 100%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+    transition: left 0.4s;
+  }
+
+  .btn:hover::before { left: 100%; }
+
+  .btn-gold {
+    background: linear-gradient(135deg, #FFD700, #FF8C00);
+    color: #1a0800;
+    box-shadow: 0 4px 18px rgba(255,165,0,0.35), 0 0 0 0 rgba(255,165,0,0.4);
+    animation: goldBtnPulse 3s ease-in-out infinite;
+  }
+
+  @keyframes goldBtnPulse {
+    0%,100% { box-shadow: 0 4px 18px rgba(255,165,0,0.35); }
+    50%      { box-shadow: 0 4px 28px rgba(255,165,0,0.55), 0 0 0 4px rgba(255,165,0,0.1); }
+  }
+
+  .btn-gold:hover { filter: brightness(1.12); transform: translateY(-2px); }
+  .btn-gold:active { transform: translateY(0); }
+
+  .btn-cyan {
+    background: linear-gradient(135deg, #00d4ff, #0070ff);
+    color: #001;
+    box-shadow: 0 4px 18px rgba(0,180,255,0.3);
+  }
+
+  .btn-cyan:hover { filter: brightness(1.1); transform: translateY(-2px); box-shadow: 0 8px 28px rgba(0,180,255,0.5); }
+
+  .btn-red {
+    background: linear-gradient(135deg, #ff4444, #cc0000);
+    color: #fff;
+    font-size: 12px;
+    padding: 8px 14px;
+    width: auto;
+    box-shadow: 0 3px 12px rgba(255,50,50,0.3);
+  }
+
+  .btn-red:hover { filter: brightness(1.1); transform: translateY(-1px); }
+
+  .btn-outline {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text2);
+    font-size: 12px;
+    padding: 10px 16px;
+    width: auto;
+  }
+
+  .btn-outline:hover { border-color: var(--text2); color: var(--text); }
+
+  .btn-sm { font-size: 12px; padding: 8px 14px; width: auto; border-radius: 8px; }
+
+  /* ─── Alert ─── */
+  .alert {
+    padding: 12px 15px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    margin-top: 12px;
+    animation: alertIn 0.3s ease;
+  }
+
+  @keyframes alertIn {
+    from { opacity:0; transform: scale(0.97); }
+    to   { opacity:1; transform: scale(1); }
+  }
+
+  .alert-success { background: rgba(80,200,120,0.1); border: 1px solid rgba(80,200,120,0.35); color: #6ddb88; box-shadow: 0 0 16px rgba(80,200,120,0.1); }
+  .alert-error   { background: rgba(255,80,80,0.1);  border: 1px solid rgba(255,80,80,0.35);  color: #ff8080; box-shadow: 0 0 16px rgba(255,80,80,0.1); }
+  .alert-info    { background: rgba(0,180,255,0.08); border: 1px solid rgba(0,180,255,0.28);  color: #80d0ff; }
+
+  /* ─── Glow Line ─── */
+  .glow-line {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), var(--pink), var(--cyan), var(--purple), transparent);
+    background-size: 300% auto;
+    animation: glowLineMove 3s linear infinite;
+    margin: 16px 0;
+    border-radius: 1px;
+  }
+
+  @keyframes glowLineMove {
+    0%   { background-position: 0% center; }
+    100% { background-position: 300% center; }
+  }
+
+  /* ─── Filter Bar ─── */
+  .filter-bar {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+    align-items: center;
+  }
+
+  .filter-btn {
+    padding: 7px 14px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    background: var(--card2);
+    color: var(--text2);
+    font-size: 12px;
+    font-weight: 600;
+    font-family: 'Noto Sans KR', sans-serif;
+    cursor: pointer;
+    transition: all 0.18s;
+  }
+
+  .filter-btn.active, .filter-btn:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+    background: rgba(255,215,0,0.07);
+    box-shadow: 0 0 10px rgba(255,215,0,0.15);
+  }
+
+  .rank-count { margin-left: auto; font-size: 12px; color: var(--text2); }
+
+  /* ─── Rank List (4th+) ─── */
+  .rank-list { display: flex; flex-direction: column; gap: 8px; }
+
+  .rank-row {
+    display: grid;
+    grid-template-columns: 42px 1fr auto;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: var(--card2);
+    border: 1px solid var(--border);
+    transition: all 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .rank-row::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 2px;
+    background: linear-gradient(180deg, var(--cyan), var(--purple));
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+
+  .rank-row:hover {
+    background: #1a1a2e;
+    border-color: #303055;
+    transform: translateX(3px);
+  }
+
+  .rank-row:hover::before { opacity: 1; }
+
+  .rank-num { font-size: 16px; font-weight: 900; color: var(--text2); text-align: center; }
+  .rank-info { min-width: 0; }
+
+  .rank-name {
+    font-size: 14px;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-bottom: 2px;
+  }
+
+  .rank-title { font-size: 10px; color: var(--text2); margin-bottom: 3px; }
+  .rank-map-chips { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 4px; }
+  .rank-btn-info { font-size: 10px; color: var(--text2); margin-top: 3px; }
+
+  .rank-score { text-align: right; white-space: nowrap; }
+
+  .rank-score-main {
+    font-size: 16px;
+    font-weight: 900;
+    color: var(--cyan);
+    text-shadow: 0 0 12px rgba(0,212,255,0.4);
+  }
+
+  .rank-score-sub { font-size: 10px; color: var(--text2); }
+
+  .map-score-chip {
+    font-size: 10px;
+    padding: 2px 7px;
+    border-radius: 10px;
+    font-weight: 700;
+  }
+
+  .chip-red   { background: rgba(255,100,100,0.15); color: #ff8888; border: 1px solid rgba(255,100,100,0.3); }
+  .chip-green { background: rgba(100,200,100,0.15); color: #88dd88; border: 1px solid rgba(100,200,100,0.3); }
+
+  /* ─── Podium Section (Bottom) ─── */
+  .podium-section {
+    margin-top: 28px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+  }
+
+  .podium-section-header {
+    text-align: center;
+    margin-bottom: 18px;
+  }
+
+  .podium-hall-title {
+    font-size: 16px;
+    font-weight: 900;
+    background: linear-gradient(90deg, #FFD700, #FF6BFF, #00d4ff);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: shimmer 3s linear infinite;
+    letter-spacing: 1px;
+  }
+
+  @keyframes shimmer {
+    0%   { background-position: -200% center; }
+    100% { background-position: 200% center; }
+  }
+
+  .podium-hall-sub { font-size: 11px; color: var(--text2); margin-top: 4px; }
+
+  .top3-grid { display: flex; flex-direction: column; gap: 14px; align-items: center; }
+
+  /* ─── Podium Cards ─── */
+  .podium-card {
+    width: 100%;
+    max-width: 380px;
+    border-radius: 20px;
+    padding: 20px 18px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s;
+  }
+
+  .podium-card:hover { transform: translateY(-4px); }
+
+  /* Animated border glow */
+  .podium-card::before {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    border-radius: 22px;
+    z-index: -1;
+  }
+
+  .podium-1 {
+    background: linear-gradient(145deg, #1c1600, #2a2000, #1a1400);
+    border: 2px solid transparent;
+    background-clip: padding-box;
+    box-shadow:
+      0 0 0 2px rgba(255,215,0,0.5),
+      0 0 40px rgba(255,180,0,0.25),
+      0 0 80px rgba(255,180,0,0.1),
+      inset 0 1px 0 rgba(255,215,0,0.25);
+    animation: goldCardPulse 2.5s ease-in-out infinite;
+  }
+
+  @keyframes goldCardPulse {
+    0%,100% {
+      box-shadow: 0 0 0 2px rgba(255,215,0,0.5), 0 0 40px rgba(255,180,0,0.25), 0 0 80px rgba(255,180,0,0.1), inset 0 1px 0 rgba(255,215,0,0.25);
+    }
+    50% {
+      box-shadow: 0 0 0 2px rgba(255,215,0,0.8), 0 0 60px rgba(255,180,0,0.4), 0 0 120px rgba(255,180,0,0.2), inset 0 1px 0 rgba(255,215,0,0.4);
+    }
+  }
+
+  .podium-2 {
+    background: linear-gradient(145deg, #141620, #1c1e2c);
+    border: 1px solid rgba(192,192,192,0.45);
+    box-shadow: 0 0 30px rgba(160,160,200,0.1);
+  }
+
+  .podium-3 {
+    background: linear-gradient(145deg, #180e06, #201408);
+    border: 1px solid rgba(205,127,50,0.45);
+    box-shadow: 0 0 25px rgba(180,100,30,0.1);
+  }
+
+  /* Gold rays for 1st */
+  .podium-1 .podium-rays {
+    position: absolute;
+    top: 50%; left: 50%;
+    width: 300px; height: 300px;
+    transform: translate(-50%, -50%);
+    background: conic-gradient(
+      rgba(255,215,0,0.04) 0deg,
+      transparent 20deg,
+      rgba(255,215,0,0.04) 40deg,
+      transparent 60deg,
+      rgba(255,215,0,0.04) 80deg,
+      transparent 100deg,
+      rgba(255,215,0,0.04) 120deg,
+      transparent 140deg,
+      rgba(255,215,0,0.04) 160deg,
+      transparent 180deg,
+      rgba(255,215,0,0.04) 200deg,
+      transparent 220deg,
+      rgba(255,215,0,0.04) 240deg,
+      transparent 260deg,
+      rgba(255,215,0,0.04) 280deg,
+      transparent 300deg,
+      rgba(255,215,0,0.04) 320deg,
+      transparent 340deg,
+      rgba(255,215,0,0.04) 360deg
+    );
+    pointer-events: none;
+    animation: raysRotate 20s linear infinite;
+    border-radius: 50%;
+  }
+
+  @keyframes raysRotate { from { transform: translate(-50%,-50%) rotate(0deg); } to { transform: translate(-50%,-50%) rotate(360deg); } }
+
+  .podium-crown {
+    font-size: 36px;
+    display: block;
+    margin-bottom: 6px;
+    animation: crownDance 2s ease-in-out infinite;
+    position: relative;
+    z-index: 1;
+  }
+
+  @keyframes crownDance {
+    0%,100% { transform: translateY(0) rotate(-5deg) scale(1); }
+    25%  { transform: translateY(-8px) rotate(0deg) scale(1.1); }
+    50%  { transform: translateY(-4px) rotate(5deg) scale(1.05); }
+    75%  { transform: translateY(-8px) rotate(2deg) scale(1.08); }
+  }
+
+  .podium-rank-icon {
+    font-size: 28px;
+    display: block;
+    margin-bottom: 8px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .podium-name {
+    font-size: 20px;
+    font-weight: 900;
+    margin-bottom: 4px;
+    word-break: break-all;
+    position: relative;
+    z-index: 1;
+  }
+
+  .podium-1 .podium-name {
+    background: linear-gradient(90deg, #FFD700, #FFFAB0, #FFD700, #FF9900);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: shimmer 2s linear infinite;
+    text-shadow: none;
+  }
+
+  .podium-2 .podium-name { color: var(--silver); }
+  .podium-3 .podium-name { color: var(--bronze); }
+
+  .podium-equipped-title {
+    font-size: 11px;
+    color: var(--text2);
+    margin-bottom: 10px;
+    min-height: 16px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .podium-score {
+    font-size: 26px;
+    font-weight: 900;
+    margin-bottom: 4px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .podium-1 .podium-score { color: #FFE44D; text-shadow: 0 0 20px rgba(255,228,77,0.5); }
+  .podium-2 .podium-score { color: #d8d8d8; text-shadow: 0 0 12px rgba(200,200,200,0.3); }
+  .podium-3 .podium-score { color: #e8a860; text-shadow: 0 0 12px rgba(220,130,60,0.3); }
+
+  .podium-sub { font-size: 11px; color: var(--text2); margin-bottom: 12px; position: relative; z-index: 1; }
+
+  .rank-map-scores { display: flex; gap: 4px; justify-content: center; flex-wrap: wrap; margin-bottom: 10px; position: relative; z-index: 1; }
+
+  /* ─── Podium Sub Sections ─── */
+  .podium-sub-section {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin-top: 8px;
+    text-align: left;
+    position: relative;
+    z-index: 1;
+  }
+
+  .podium-sub-label {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--text2);
+    margin-bottom: 7px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  /* ─── Title Badges ─── */
+  .title-badges { display: flex; flex-wrap: wrap; gap: 5px; }
+
+  .title-badge {
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    border: 1px solid;
+    transition: all 0.2s;
+  }
+
+  .badge-white  { background: rgba(255,255,255,0.07); border-color: rgba(255,255,255,0.2); color: #ddd; }
+  .badge-green  { background: rgba(80,200,120,0.1);  border-color: rgba(80,200,120,0.4);  color: #6ddb88; }
+  .badge-blue   { background: rgba(0,212,255,0.1);   border-color: rgba(0,212,255,0.4);   color: #6bdfff; }
+  .badge-purple { background: rgba(200,80,255,0.1);  border-color: rgba(200,80,255,0.4);  color: #d96bff; }
+  .badge-gold   {
+    background: rgba(255,215,0,0.1);
+    border-color: rgba(255,215,0,0.45);
+    color: var(--gold);
+    animation: goldBadgeGlow 2s ease-in-out infinite;
+  }
+
+  @keyframes goldBadgeGlow {
+    0%,100% { box-shadow: 0 0 6px rgba(255,215,0,0.25); }
+    50%      { box-shadow: 0 0 14px rgba(255,215,0,0.55); }
+  }
+
+  /* ─── Result Grid ─── */
+  #parseResult { display: none; }
+
+  .result-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .result-stat {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 13px;
+    transition: border-color 0.2s;
+  }
+
+  .result-stat:hover { border-color: rgba(255,215,0,0.3); }
+
+  .result-stat-label {
+    font-size: 10px;
+    color: var(--text2);
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  .result-stat-value { font-size: 20px; font-weight: 900; color: var(--text); }
+  .result-stat-sub   { font-size: 11px; color: var(--text2); margin-top: 3px; }
+
+  /* ─── Progress Bar ─── */
+  .progress-bar-wrap {
+    height: 7px;
+    background: var(--bg3);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .progress-bar-fill {
+    height: 100%;
+    border-radius: 4px;
+    transition: width 0.8s cubic-bezier(0.4,0,0.2,1);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .progress-bar-fill::after {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 100%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+    animation: barShine 2s ease-in-out infinite;
+  }
+
+  @keyframes barShine {
+    0%   { left: -100%; }
+    100% { left: 200%; }
+  }
+
+  .bar-red   { background: linear-gradient(90deg, #cc2222, #ff6622, #ff4444); }
+  .bar-green { background: linear-gradient(90deg, #22aa22, #44ee66, #00ff88); }
+
+  /* ─── Empty State ─── */
+  .empty-state { text-align: center; padding: 40px 20px; color: var(--text2); }
+  .empty-state-icon { font-size: 42px; margin-bottom: 12px; animation: emptyBounce 2s ease-in-out infinite; }
+  .empty-state-text { font-size: 14px; line-height: 1.7; }
+
+  @keyframes emptyBounce {
+    0%,100% { transform: translateY(0); }
+    50%  { transform: translateY(-8px); }
+  }
+
+  /* ─── Footer ─── */
+  footer {
+    text-align: center;
+    color: var(--text2);
+    font-size: 11px;
+    padding: 24px 0 14px;
+    opacity: 0.45;
+    position: relative;
+    z-index: 1;
+  }
+</style>
+</head>
+<body>
+
+<canvas id="particleCanvas"></canvas>
+<canvas id="confettiCanvas"></canvas>
+
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+<div class="orb orb-3"></div>
+<div class="orb orb-4"></div>
+
+<div class="page-wrapper">
+
+  <!-- ═══ HEADER ═══ -->
+  <header>
+    <div class="logo-badge">⚡ Minecraft Bridge</div>
+    <h1>해정이의 스피드런</h1>
+    <p class="sub-title">코드를 입력하고 기록을 등록하세요</p>
+    <div class="divider"></div>
+  </header>
+
+  <!-- ═══ TAB BAR ═══ -->
+  <div class="tab-bar">
+    <button class="tab-btn active" onclick="switchTab('ranking', this)">🏆 랭킹</button>
+    <button class="tab-btn" onclick="switchTab('register', this)">📤 기록 등록</button>
+    <button class="tab-btn" onclick="switchTab('save', this)">💾 코드 관리</button>
+  </div>
+
+  <!-- ══════════════════════════════════════════════
+       TAB 1 : 랭킹
+  ══════════════════════════════════════════════ -->
+  <div id="tab-ranking" class="tab-panel active">
+
+    <div class="filter-bar">
+      <button class="filter-btn active" onclick="setFilter('total', this)">🏆 종합</button>
+      <button class="filter-btn" onclick="setFilter('map1', this)">🔴 평지</button>
+      <button class="filter-btn" onclick="setFilter('map2', this)">🟢 동굴</button>
+      <span class="rank-count" id="rankCount"></span>
+    </div>
+
+    <!-- 4위 이하 -->
+    <div class="section">
+      <div class="section-title">📋 전체 순위</div>
+      <div class="rank-list" id="rankList"></div>
+    </div>
+
+    <!-- 1,2,3위 → 맨 아래 -->
+    <div class="podium-section" id="podiumSection" style="display:none;">
+      <div class="podium-section-header">
+        <div class="podium-hall-title">✨ 명예의 전당 ✨</div>
+        <div class="podium-hall-sub">TOP 3 랭커</div>
+      </div>
+      <div class="top3-grid" id="top3Container"></div>
+    </div>
+
+  </div>
+
+  <!-- ══════════════════════════════════════════════
+       TAB 2 : 기록 등록
+  ══════════════════════════════════════════════ -->
+  <div id="tab-register" class="tab-panel">
+
+    <div class="section">
+      <div class="section-title">📥 코드 입력</div>
+      <div class="card">
+        <div style="display:flex;flex-direction:column;gap:12px;">
+
+          <div>
+            <label style="font-size:11px;color:var(--text2);display:block;margin-bottom:7px;letter-spacing:1px;font-weight:700;text-transform:uppercase;">V2 저장 코드</label>
+            <textarea class="code-input" id="codeInput" rows="3" placeholder="예: 2|1z4k|0|f|f|a|lflr|2gosa7|3k8p1"></textarea>
+          </div>
+
+          <div>
+            <label style="font-size:11px;color:var(--text2);display:block;margin-bottom:7px;letter-spacing:1px;font-weight:700;text-transform:uppercase;">닉네임</label>
+            <input class="name-input" id="nameInput" type="text" placeholder="닉네임 입력 (최초 1회 영구 저장)" maxlength="20">
+            <div class="nickname-locked-msg" id="nicknameLockMsg" style="display:none;">
+              🔒 닉네임이 영구 저장되었습니다. 변경이 불가합니다.
+            </div>
+          </div>
+
+          <button class="btn btn-gold" onclick="parseCode()">🔍 코드 분석</button>
+        </div>
+
+        <div id="formAlert"></div>
+      </div>
+    </div>
+
+    <!-- 분석 결과 (별도 섹션들) -->
+    <div id="parseResult" style="display:none;">
+
+      <div class="glow-line"></div>
+
+      <!-- 점수 요약 -->
+      <div class="section">
+        <div class="section-title">📊 분석 결과</div>
+        <div class="card" style="background:var(--bg3);">
+          <div class="result-grid" id="resultGrid"></div>
+        </div>
+      </div>
+
+      <!-- 칭호 (별도 섹션) -->
+      <div class="section">
+        <div class="section-title">🏷️ 칭호</div>
+        <div class="card" style="background:var(--bg3);" id="titleSection"></div>
+      </div>
+
+      <!-- 버튼 찾기 (별도 섹션) -->
+      <div class="section">
+        <div class="section-title">🔘 버튼 찾기</div>
+        <div class="card" style="background:var(--bg3);" id="buttonSection"></div>
+      </div>
+
+      <div style="display:flex;gap:10px;">
+        <button class="btn btn-gold" onclick="registerRecord()" id="registerBtn">🏆 랭킹에 등록</button>
+        <button class="btn btn-outline" onclick="resetForm()">✕ 초기화</button>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- ══════════════════════════════════════════════
+       TAB 3 : 코드 관리
+  ══════════════════════════════════════════════ -->
+  <div id="tab-save" class="tab-panel">
+
+    <div class="section">
+      <div class="section-title">💾 코드 보관함</div>
+      <div class="card">
+        <p style="font-size:12px;color:var(--text2);margin-bottom:14px;">코드를 저장해 두면 나중에 빠르게 불러올 수 있어요.</p>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <input class="code-input" id="saveCodeInput" placeholder="저장할 코드 붙여넣기">
+          <input class="name-input" id="saveLabelInput" placeholder="라벨 (선택)" maxlength="20">
+          <button class="btn btn-cyan" onclick="saveCode()">💾 저장</button>
+        </div>
+        <div id="savedCodesList" style="margin-top:14px;"></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">⚠️ 데이터 관리</div>
+      <div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:12px;">
+        <span style="font-size:12px;color:var(--text2);flex:1;">랭킹 및 저장 코드를 모두 삭제합니다.</span>
+        <button class="btn btn-red" onclick="confirmReset()">🗑 초기화</button>
+      </div>
+    </div>
+
+  </div>
+
+</div><!-- /.page-wrapper -->
+
+<footer>⚡ 해정이의 스피드런 · 마크 Bridge 전용 · 쿠키 기반 저장</footer>
+
+<!-- ══════════════════════════════════════════════════════════
+     SCRIPT
+══════════════════════════════════════════════════════════ -->
+<script>
+// ─────────────────────────────────────────────────
+//  CONFIG
+// ─────────────────────────────────────────────────
+const V2_ACH_ORDER = [
+  "map1_beginner","map1_normal","map1_expert","map1_master","map1_secret",
+  "map2_beginner","map2_normal","map2_expert","map2_master","map2_secret","map2_hidden"
+];
+const V2_TITLE_ORDER = [...V2_ACH_ORDER];
+const SECRET_TAGS_COUNT  = 20;
+const SECRET_TAGS2_COUNT = 27;
+const BASE_SCORE       = 100000;
+const SCORE_DECAY_RATE = 0.5;
+
+const TITLE_CONFIG = {
+  map1_beginner: { display: "[들판의 새싹]",           color: "badge-white"  },
+  map1_normal:   { display: "[초원의 생존자]",         color: "badge-white"  },
+  map1_expert:   { display: "[평야의 설계자]",         color: "badge-green"  },
+  map1_master:   { display: "[지평선 정복자]",         color: "badge-blue"   },
+  map1_secret:   { display: "✦ 공허를 읽는 자 ✦",     color: "badge-purple" },
+  map2_beginner: { display: "[돌 캐는 뉴비]",          color: "badge-white"  },
+  map2_normal:   { display: "[동굴 탐험가]",           color: "badge-white"  },
+  map2_expert:   { display: "[심층 채굴자]",           color: "badge-green"  },
+  map2_master:   { display: "[심연의 지배자]",         color: "badge-blue"   },
+  map2_secret:   { display: "어둠과 동화된 자",        color: "badge-purple" },
+  map2_hidden:   { display: "엔더드래곤을 숭배하는 자",color: "badge-gold"   },
+};
+
+// ─────────────────────────────────────────────────
+//  PARTICLE BACKGROUND
+// ─────────────────────────────────────────────────
+(function () {
+  const cvs = document.getElementById("particleCanvas");
+  const ctx = cvs.getContext("2d");
+  let W, H, pts = [];
+
+  const COLORS = ['#FFD700','#FF8C00','#FF6BFF','#00d4ff','#a855f7','#ffffff','#39ff14'];
+
+  function resize() {
+    W = cvs.width  = window.innerWidth;
+    H = cvs.height = window.innerHeight;
+  }
+
+  function mkPt() {
+    return {
+      x: Math.random() * W,
+      y: Math.random() * H,
+      r: Math.random() * 1.8 + 0.4,
+      vx: (Math.random() - 0.5) * 0.35,
+      vy: (Math.random() - 0.5) * 0.35,
+      a: Math.random() * 0.6 + 0.2,
+      ph: Math.random() * Math.PI * 2,
+      spd: Math.random() * 0.018 + 0.008,
+      col: COLORS[Math.floor(Math.random() * COLORS.length)],
+    };
+  }
+
+  function init() { resize(); pts = Array.from({length: 90}, mkPt); }
+
+  function tick() {
+    ctx.clearRect(0, 0, W, H);
+    pts.forEach(p => {
+      p.x += p.vx; p.y += p.vy; p.ph += p.spd;
+      if (p.x < 0) p.x = W; if (p.x > W) p.x = 0;
+      if (p.y < 0) p.y = H; if (p.y > H) p.y = 0;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = p.col;
+      ctx.globalAlpha = p.a * (0.5 + 0.5 * Math.sin(p.ph));
+      ctx.fill();
+
+      // tiny glow
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r * 2.5, 0, Math.PI * 2);
+      ctx.fillStyle = p.col;
+      ctx.globalAlpha = p.a * 0.08 * (0.5 + 0.5 * Math.sin(p.ph));
+      ctx.fill();
+    });
+    ctx.globalAlpha = 1;
+    requestAnimationFrame(tick);
+  }
+
+  init();
+  tick();
+  window.addEventListener("resize", init);
+})();
+
+// ─────────────────────────────────────────────────
+//  CONFETTI
+// ─────────────────────────────────────────────────
+function launchConfetti() {
+  const cvs = document.getElementById("confettiCanvas");
+  const ctx = cvs.getContext("2d");
+  cvs.width  = window.innerWidth;
+  cvs.height = window.innerHeight;
+
+  const COLS = ['#FFD700','#FF6BFF','#00d4ff','#a855f7','#ff8844','#44ff88','#ffffff','#FF4500'];
+
+  const pieces = Array.from({length: 140}, () => ({
+    x: Math.random() * cvs.width,
+    y: -10 - Math.random() * 80,
+    vy: Math.random() * 3 + 2,
+    vx: (Math.random() - 0.5) * 3,
+    w: Math.random() * 9 + 5,
+    h: Math.random() * 5 + 3,
+    rot: Math.random() * Math.PI * 2,
+    rotV: (Math.random() - 0.5) * 0.18,
+    col: COLS[Math.floor(Math.random() * COLS.length)],
+    swing: Math.random() * 0.04 + 0.01,
+    swingPh: Math.random() * Math.PI * 2,
+  }));
+
+  let frame = 0, maxF = 200;
+
+  function draw() {
+    ctx.clearRect(0, 0, cvs.width, cvs.height);
+    const fade = Math.min(1, (maxF - frame) / 50);
+    pieces.forEach(p => {
+      p.y += p.vy;
+      p.swingPh += p.swing;
+      p.x += p.vx + Math.sin(p.swingPh) * 1.5;
+      p.rot += p.rotV;
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rot);
+      ctx.fillStyle = p.col;
+      ctx.globalAlpha = fade;
+      ctx.fillRect(-p.w/2, -p.h/2, p.w, p.h);
+      ctx.restore();
+    });
+    frame++;
+    if (frame < maxF) requestAnimationFrame(draw);
+    else ctx.clearRect(0, 0, cvs.width, cvs.height);
+  }
+  draw();
+}
+
+// ─────────────────────────────────────────────────
+//  CRC (djb2)
+// ─────────────────────────────────────────────────
+function crcHash(str) {
+  let h = 5381;
+  for (let i = 0; i < str.length; i++)
+    h = (Math.imul(h, 33) ^ str.charCodeAt(i)) >>> 0;
+  return h.toString(36);
+}
+
+// ─────────────────────────────────────────────────
+//  PARSE V2
+// ─────────────────────────────────────────────────
+function parseV2Code(raw) {
+  const code = raw.trim();
+  if (!code.startsWith("2|")) return { ok: false };
+
+  const parts = code.split("|");
+  if (parts.length !== 9) return { ok: false };
+
+  const payload     = parts.slice(0, 8).join("|");
+  const expectedCrc = crcHash(payload);
+  if (parts[8] !== expectedCrc) return { ok: false };
+
+  const score1      = parseInt(parts[1], 36);
+  const score2      = parseInt(parts[2], 36);
+  const achMask     = parseInt(parts[3], 36);
+  const titleMask   = parseInt(parts[4], 36);
+  const equippedVal = parseInt(parts[5], 36);
+  const btn1Mask    = parseInt(parts[6], 36);
+  const btn2Mask    = parseInt(parts[7], 36);
+
+  if ([score1,score2,achMask,titleMask,equippedVal,btn1Mask,btn2Mask].some(isNaN))
+    return { ok: false };
+
+  const achievements = V2_ACH_ORDER.filter((_,i) => (achMask >> i) & 1);
+  const titles       = V2_TITLE_ORDER.filter((_,i) => (titleMask >> i) & 1);
+  const equipped     = equippedVal < V2_TITLE_ORDER.length ? V2_TITLE_ORDER[equippedVal] : null;
+
+  let btn1Count = 0, btn2Count = 0;
+  for (let i = 0; i < SECRET_TAGS_COUNT;  i++) if ((btn1Mask >> i) & 1) btn1Count++;
+  for (let i = 0; i < SECRET_TAGS2_COUNT; i++) if ((btn2Mask >> i) & 1) btn2Count++;
+
+  const toTime = s => s > 0 ? ((BASE_SCORE - s) / (1000 * SCORE_DECAY_RATE)).toFixed(2) + "초" : "-";
+
+  return {
+    ok: true,
+    score1, score2,
+    time1: toTime(score1), time2: toTime(score2),
+    achievements, titles, equipped,
+    btn1Count, btn2Count,
+    totalScore: score1 + score2,
+    rawCode: code,
+  };
+}
+
+// ─────────────────────────────────────────────────
+//  COOKIE HELPERS
+// ─────────────────────────────────────────────────
+function setCookie(name, value, days = 365) {
+  const exp = new Date(Date.now() + days * 86400000).toUTCString();
+  document.cookie = `${encodeURIComponent(name)}=${encodeURIComponent(value)};expires=${exp};path=/;SameSite=Lax`;
+}
+function getCookie(name) {
+  const key = encodeURIComponent(name) + "=";
+  const c   = document.cookie.split(";").find(s => s.trim().startsWith(key));
+  return c ? decodeURIComponent(c.trim().slice(key.length)) : null;
+}
+function deleteCookie(name) {
+  document.cookie = `${encodeURIComponent(name)}=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/`;
+}
+
+function saveRankingData(d) { setCookie("bridge_ranking", JSON.stringify(d)); }
+function loadRankingData() {
+  try { return JSON.parse(getCookie("bridge_ranking") || "[]"); } catch { return []; }
+}
+function saveSavedCodes(d) { setCookie("bridge_saved_codes", JSON.stringify(d)); }
+function loadSavedCodes() {
+  try { return JSON.parse(getCookie("bridge_saved_codes") || "[]"); } catch { return []; }
+}
+function loadNickname() { return getCookie("bridge_nickname") || null; }
+function saveNickname(n) { setCookie("bridge_nickname", n, 3650); }
+
+// ─────────────────────────────────────────────────
+//  STATE
+// ─────────────────────────────────────────────────
+let currentFilter = "total";
+let parsedData    = null;
+
+// ─────────────────────────────────────────────────
+//  TABS
+// ─────────────────────────────────────────────────
+function switchTab(tab, btn) {
+  document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+  document.getElementById(`tab-${tab}`).classList.add("active");
+  if (btn) btn.classList.add("active");
+  if (tab === "ranking") renderRanking();
+  if (tab === "save")    renderSavedCodes();
+}
+
+function switchTabById(tab) {
+  document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+  document.getElementById(`tab-${tab}`).classList.add("active");
+  document.querySelectorAll(".tab-btn")[0].classList.add("active");
+  renderRanking();
+}
+
+// ─────────────────────────────────────────────────
+//  NICKNAME LOCK
+// ─────────────────────────────────────────────────
+function lockNicknameInput(name) {
+  const inp = document.getElementById("nameInput");
+  const msg = document.getElementById("nicknameLockMsg");
+  inp.value    = name;
+  inp.disabled = true;
+  msg.style.display = "flex";
+}
+
+// ─────────────────────────────────────────────────
+//  PARSE & DISPLAY
+// ─────────────────────────────────────────────────
+function parseCode() {
+  const raw      = document.getElementById("codeInput").value;
+  const alertEl  = document.getElementById("formAlert");
+  const resultEl = document.getElementById("parseResult");
+
+  if (!raw.trim()) {
+    showAlert(alertEl, "error", "⚠️ 코드를 입력해주세요.");
+    resultEl.style.display = "none";
+    return;
+  }
+
+  const result = parseV2Code(raw);
+
+  if (!result.ok) {
+    showAlert(alertEl, "error", "🚨 위변조가 감지되었습니다.");
+    resultEl.style.display = "none";
+    parsedData = null;
+    return;
+  }
+
+  parsedData = result;
+  alertEl.innerHTML = "";
+  renderParseResult(result);
+  resultEl.style.display = "block";
+  resultEl.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function renderParseResult(r) {
+  // ── 점수 그리드
+  document.getElementById("resultGrid").innerHTML = `
+    <div class="result-stat">
+      <div class="result-stat-label">🔴 평지 맵</div>
+      <div class="result-stat-value">${r.score1 > 0 ? r.score1.toLocaleString() : "없음"}</div>
+      <div class="result-stat-sub">${r.time1}</div>
+    </div>
+    <div class="result-stat">
+      <div class="result-stat-label">🟢 동굴 맵</div>
+      <div class="result-stat-value">${r.score2 > 0 ? r.score2.toLocaleString() : "없음"}</div>
+      <div class="result-stat-sub">${r.time2}</div>
+    </div>
+    <div class="result-stat">
+      <div class="result-stat-label">⭐ 종합</div>
+      <div class="result-stat-value" style="color:var(--gold)">${r.totalScore.toLocaleString()}</div>
+      <div class="result-stat-sub">합산 점수</div>
+    </div>
+    <div class="result-stat">
+      <div class="result-stat-label">🏅 도전과제</div>
+      <div class="result-stat-value">${r.achievements.length}<span style="font-size:13px;color:var(--text2)">/${V2_ACH_ORDER.length}</span></div>
+      <div class="result-stat-sub">달성 수</div>
+    </div>
+  `;
+
+  // ── 칭호 섹션 (독립 카드)
+  const titleSec = document.getElementById("titleSection");
+  if (r.titles.length > 0) {
+    const equippedCfg = r.equipped ? TITLE_CONFIG[r.equipped] : null;
+    const equippedHtml = equippedCfg
+      ? `<div style="margin-bottom:10px;padding:8px 12px;background:rgba(255,215,0,0.07);border:1px solid rgba(255,215,0,0.3);border-radius:8px;font-size:12px;color:var(--gold);font-weight:700;">
+           ✔ 장착 중: ${escHtml(equippedCfg.display)}
+         </div>`
+      : '';
+    const badges = r.titles.map(id => {
+      const cfg      = TITLE_CONFIG[id];
+      const isEquip  = id === r.equipped;
+      return `<span class="title-badge ${cfg?.color||'badge-white'}">${isEquip ? "✔ " : ""}${escHtml(cfg?.display || id)}</span>`;
+    }).join("");
+    titleSec.innerHTML = `${equippedHtml}<div class="title-badges">${badges}</div>`;
+  } else {
+    titleSec.innerHTML = `<div style="font-size:13px;color:var(--text2);text-align:center;padding:14px 0;">보유한 칭호가 없습니다.</div>`;
+  }
+
+  // ── 버튼 찾기 섹션 (독립 카드)
+  const btnSec = document.getElementById("buttonSection");
+  const pct1   = (r.btn1Count / SECRET_TAGS_COUNT  * 100).toFixed(1);
+  const pct2   = (r.btn2Count / SECRET_TAGS2_COUNT * 100).toFixed(1);
+  btnSec.innerHTML = `
+    <div style="display:flex;flex-direction:column;gap:14px;">
+      <div>
+        <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:6px;font-weight:600;">
+          <span>🔴 평지 맵</span>
+          <span style="color:${r.btn1Count===SECRET_TAGS_COUNT?'var(--gold)':'var(--text2)'}">
+            ${r.btn1Count} / ${SECRET_TAGS_COUNT}
+            ${r.btn1Count===SECRET_TAGS_COUNT?' 🎉 완료!':''}
+          </span>
+        </div>
+        <div class="progress-bar-wrap">
+          <div class="progress-bar-fill bar-red" style="width:${pct1}%"></div>
+        </div>
+        <div style="font-size:10px;color:var(--text2);margin-top:4px;text-align:right;">${pct1}%</div>
+      </div>
+      <div>
+        <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:6px;font-weight:600;">
+          <span>🟢 동굴 맵</span>
+          <span style="color:${r.btn2Count===SECRET_TAGS2_COUNT?'var(--gold)':'var(--text2)'}">
+            ${r.btn2Count} / ${SECRET_TAGS2_COUNT}
+            ${r.btn2Count===SECRET_TAGS2_COUNT?' 🎉 완료!':''}
+          </span>
+        </div>
+        <div class="progress-bar-wrap">
+          <div class="progress-bar-fill bar-green" style="width:${pct2}%"></div>
+        </div>
+        <div style="font-size:10px;color:var(--text2);margin-top:4px;text-align:right;">${pct2}%</div>
+      </div>
+    </div>
+  `;
+}
+
+// ─────────────────────────────────────────────────
+//  REGISTER
+// ─────────────────────────────────────────────────
+function registerRecord() {
+  const alertEl = document.getElementById("formAlert");
+  const nameEl  = document.getElementById("nameInput");
+  const name    = nameEl.value.trim();
+
+  if (!parsedData) { showAlert(alertEl, "error", "⚠️ 먼저 코드를 분석해주세요."); return; }
+  if (!name)       { showAlert(alertEl, "error", "⚠️ 닉네임을 입력해주세요."); return; }
+
+  // 닉네임 영구 저장 (최초 1회)
+  const savedNick = loadNickname();
+  if (!savedNick) {
+    saveNickname(name);
+    lockNicknameInput(name);
+  }
+
+  const ranking = loadRankingData();
+  const existIdx = ranking.findIndex(r => r.name === name);
+
+  if (existIdx >= 0) {
+    // ── 맵별 최고 기록으로 갱신
+    const prev      = ranking[existIdx];
+    const newScore1 = Math.max(prev.score1 || 0, parsedData.score1 || 0);
+    const newScore2 = Math.max(prev.score2 || 0, parsedData.score2 || 0);
+    const newTotal  = newScore1 + newScore2;
+    const improved  = newScore1 > (prev.score1||0) || newScore2 > (prev.score2||0);
+
+    if (!improved) {
+      showAlert(alertEl, "info", "ℹ️ 이전 기록이 더 높습니다. 기존 기록을 유지합니다.");
+      return;
+    }
+
+    ranking[existIdx] = {
+      name,
+      score1: newScore1,
+      score2: newScore2,
+      totalScore: newTotal,
+      titles:       parsedData.titles,
+      equipped:     parsedData.equipped,
+      achievements: parsedData.achievements.length,
+      btn1Count: Math.max(prev.btn1Count || 0, parsedData.btn1Count),
+      btn2Count: Math.max(prev.btn2Count || 0, parsedData.btn2Count),
+      rawCode:   parsedData.rawCode,
+      registeredAt: Date.now(),
+    };
+    saveRankingData(ranking);
+    showAlert(alertEl, "success", `✅ 기록 갱신 완료! (${newTotal.toLocaleString()}점)`);
+  } else {
+    ranking.push({
+      name,
+      score1: parsedData.score1,
+      score2: parsedData.score2,
+      totalScore: parsedData.totalScore,
+      titles:       parsedData.titles,
+      equipped:     parsedData.equipped,
+      achievements: parsedData.achievements.length,
+      btn1Count:    parsedData.btn1Count,
+      btn2Count:    parsedData.btn2Count,
+      rawCode:      parsedData.rawCode,
+      registeredAt: Date.now(),
+    });
+    saveRankingData(ranking);
+    showAlert(alertEl, "success", `🎉 '${escHtml(name)}'의 기록이 등록되었습니다!`);
+  }
+
+  launchConfetti();
+  resetForm();
+  setTimeout(() => switchTabById("ranking"), 1600);
+}
+
+// ─────────────────────────────────────────────────
+//  RANKING RENDER
+// ─────────────────────────────────────────────────
+function setFilter(f, btn) {
+  currentFilter = f;
+  document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  renderRanking();
+}
+
+function getSortedRanking() {
+  return loadRankingData().sort((a, b) => {
+    if (currentFilter === "map1") return (b.score1||0) - (a.score1||0);
+    if (currentFilter === "map2") return (b.score2||0) - (a.score2||0);
+    return (b.totalScore||0) - (a.totalScore||0);
+  });
+}
+
+function getDisplayScore(r) {
+  if (currentFilter === "map1") return r.score1 || 0;
+  if (currentFilter === "map2") return r.score2 || 0;
+  return r.totalScore || 0;
+}
+
+function getEquippedTitle(r) {
+  if (!r.equipped || !TITLE_CONFIG[r.equipped]) return "";
+  return TITLE_CONFIG[r.equipped].display;
+}
+
+function renderRanking() {
+  const sorted = getSortedRanking();
+  document.getElementById("rankCount").textContent = `총 ${sorted.length}명`;
+
+  const top3El = document.getElementById("top3Container");
+  const listEl = document.getElementById("rankList");
+  const podSec = document.getElementById("podiumSection");
+
+  top3El.innerHTML = "";
+  listEl.innerHTML = "";
+
+  if (sorted.length === 0) {
+    listEl.innerHTML = `
+      <div class="empty-state">
+        <div class="empty-state-icon">🏆</div>
+        <div class="empty-state-text">아직 등록된 기록이 없어요!<br>기록 등록 탭에서 첫 번째 랭커가 되어보세요.</div>
+      </div>`;
+    podSec.style.display = "none";
+    return;
+  }
+
+  podSec.style.display = "block";
+
+  // ── 4위 이하 리스트
+  sorted.slice(3).forEach((r, i) => {
+    const rank  = i + 4;
+    const score = getDisplayScore(r);
+    const title = getEquippedTitle(r);
+    const div   = document.createElement("div");
+    div.className = "rank-row";
+    div.innerHTML = `
+      <div class="rank-num">${rank}</div>
+      <div class="rank-info">
+        <div class="rank-name">${escHtml(r.name)}</div>
+        ${title ? `<div class="rank-title">🏷️ ${escHtml(title)}</div>` : ''}
+        <div class="rank-map-chips">
+          ${r.score1 > 0 ? `<span class="map-score-chip chip-red">🔴 ${r.score1.toLocaleString()}</span>` : ''}
+          ${r.score2 > 0 ? `<span class="map-score-chip chip-green">🟢 ${r.score2.toLocaleString()}</span>` : ''}
+        </div>
+        <div class="rank-btn-info">🔘 ${r.btn1Count||0}/20 · ${r.btn2Count||0}/27 &nbsp;|&nbsp; 🏅 ${r.achievements||0}개</div>
+      </div>
+      <div class="rank-score">
+        <div class="rank-score-main">${score > 0 ? score.toLocaleString() : "-"}</div>
+        <div class="rank-score-sub">${currentFilter==="total" ? "종합" : currentFilter==="map1" ? "평지" : "동굴"}</div>
+      </div>
+    `;
+    listEl.appendChild(div);
+  });
+
+  if (sorted.length <= 3) {
+    const note = document.createElement("div");
+    note.style.cssText = "text-align:center;color:var(--text2);font-size:12px;padding:16px 0;";
+    note.textContent = "4위 이하 기록이 없습니다.";
+    listEl.appendChild(note);
+  }
+
+  // ── TOP 3 포디엄 (맨 아래, 1→2→3 순)
+  const podiumOrder = [
+    { idx: 0, icon: "🥇", cls: "podium-1", first: true  },
+    { idx: 1, icon: "🥈", cls: "podium-2", first: false },
+    { idx: 2, icon: "🥉", cls: "podium-3", first: false },
+  ];
+
+  podiumOrder.forEach(({ idx, icon, cls, first }) => {
+    if (idx >= sorted.length) return;
+    const r     = sorted[idx];
+    const score = getDisplayScore(r);
+    const title = getEquippedTitle(r);
+
+    // 칭호 뱃지 (최대 4개)
+    const titleBadgesHtml = (r.titles || []).slice(0, 4).map(id => {
+      const cfg = TITLE_CONFIG[id];
+      return `<span class="title-badge ${cfg?.color||'badge-white'}" style="font-size:9px;padding:2px 9px;">${escHtml(cfg?.display||id)}</span>`;
+    }).join("");
+
+    // 버튼 진행률
+    const p1 = ((r.btn1Count||0) / SECRET_TAGS_COUNT  * 100).toFixed(0);
+    const p2 = ((r.btn2Count||0) / SECRET_TAGS2_COUNT * 100).toFixed(0);
+
+    const div = document.createElement("div");
+    div.className = `podium-card ${cls}`;
+    div.innerHTML = `
+      ${first ? '<div class="podium-rays"></div>' : ''}
+      ${first ? '<span class="podium-crown">👑</span>' : ''}
+      <span class="podium-rank-icon">${icon}</span>
+      <div class="podium-name">${escHtml(r.name)}</div>
+      <div class="podium-equipped-title">${title ? '✔ ' + escHtml(title) : ''}</div>
+      <div class="podium-score">${score > 0 ? score.toLocaleString() : "-"}</div>
+      <div class="podium-sub">${currentFilter==="total" ? "종합 점수" : currentFilter==="map1" ? "평지 맵" : "동굴 맵"}</div>
+
+      <div class="rank-map-scores">
+        ${r.score1 > 0 ? `<span class="map-score-chip chip-red">🔴 ${r.score1.toLocaleString()}</span>` : ''}
+        ${r.score2 > 0 ? `<span class="map-score-chip chip-green">🟢 ${r.score2.toLocaleString()}</span>` : ''}
+      </div>
+
+      <!-- 칭호 섹션 -->
+      ${titleBadgesHtml ? `
+        <div class="podium-sub-section">
+          <div class="podium-sub-label">🏷️ 칭호</div>
+          <div class="title-badges">${titleBadgesHtml}</div>
+        </div>
+      ` : ''}
+
+      <!-- 버튼 찾기 섹션 -->
+      <div class="podium-sub-section">
+        <div class="podium-sub-label">🔘 버튼 찾기</div>
+        <div style="display:flex;flex-direction:column;gap:7px;margin-top:2px;">
+          <div>
+            <div style="display:flex;justify-content:space-between;font-size:10px;margin-bottom:4px;">
+              <span>🔴 평지</span><span>${r.btn1Count||0} / 20</span>
+            </div>
+            <div class="progress-bar-wrap">
+              <div class="progress-bar-fill bar-red" style="width:${p1}%"></div>
+            </div>
+          </div>
+          <div>
+            <div style="display:flex;justify-content:space-between;font-size:10px;margin-bottom:4px;">
+              <span>🟢 동굴</span><span>${r.btn2Count||0} / 27</span>
+            </div>
+            <div class="progress-bar-wrap">
+              <div class="progress-bar-fill bar-green" style="width:${p2}%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style="font-size:10px;color:var(--text2);margin-top:10px;">🏅 도전과제 ${r.achievements||0}개</div>
+    `;
+    top3El.appendChild(div);
+  });
+}
+
+function deleteRecord(name) {
+  if (!confirm(`'${name}'의 기록을 삭제하시겠습니까?`)) return;
+  saveRankingData(loadRankingData().filter(r => r.name !== name));
+  renderRanking();
+}
+
+// ─────────────────────────────────────────────────
+//  SAVED CODES
+// ─────────────────────────────────────────────────
+function saveCode() {
+  const code  = document.getElementById("saveCodeInput").value.trim();
+  const label = document.getElementById("saveLabelInput").value.trim() || "저장된 코드";
+  if (!code) { alert("코드를 입력해주세요."); return; }
+  if (!parseV2Code(code).ok) { alert("위변조가 감지되었습니다."); return; }
+  const codes = loadSavedCodes();
+  codes.push({ label, code, savedAt: Date.now() });
+  saveSavedCodes(codes);
+  document.getElementById("saveCodeInput").value = "";
+  document.getElementById("saveLabelInput").value = "";
+  renderSavedCodes();
+}
+
+function renderSavedCodes() {
+  const codes = loadSavedCodes();
+  const el    = document.getElementById("savedCodesList");
+  if (codes.length === 0) {
+    el.innerHTML = `<div style="text-align:center;color:var(--text2);padding:24px;font-size:13px;">저장된 코드가 없습니다.</div>`;
+    return;
+  }
+  el.innerHTML = codes.map((c, i) => `
+    <div style="background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:12px 14px;margin-bottom:8px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:8px;">
+        <span style="font-weight:700;font-size:13px;">${escHtml(c.label)}</span>
+        <div style="display:flex;gap:6px;">
+          <button class="btn btn-cyan btn-sm" onclick="useCode(${i})">📥 사용</button>
+          <button class="btn btn-red" onclick="deleteSaved(${i})">✕</button>
+        </div>
+      </div>
+      <div style="font-family:monospace;font-size:11px;color:var(--emerald);word-break:break-all;background:var(--bg3);padding:8px;border-radius:6px;">${escHtml(c.code)}</div>
+      <div style="font-size:11px;color:var(--text2);margin-top:6px;">${new Date(c.savedAt).toLocaleString("ko-KR")}</div>
+    </div>
+  `).join("");
+}
+
+function useCode(idx) {
+  const codes = loadSavedCodes();
+  if (!codes[idx]) return;
+  document.getElementById("codeInput").value = codes[idx].code;
+  switchTab('register', document.querySelectorAll(".tab-btn")[1]);
+}
+
+function deleteSaved(idx) {
+  const codes = loadSavedCodes();
+  codes.splice(idx, 1);
+  saveSavedCodes(codes);
+  renderSavedCodes();
+}
+
+// ─────────────────────────────────────────────────
+//  UTILS
+// ─────────────────────────────────────────────────
+function escHtml(s) {
+  return String(s)
+    .replace(/&/g,"&amp;").replace(/</g,"&lt;")
+    .replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+
+function showAlert(el, type, msg) {
+  el.innerHTML = `<div class="alert alert-${type}">${msg.replace(/\n/g,"<br>")}</div>`;
+}
+
+function resetForm() {
+  document.getElementById("codeInput").value = "";
+  document.getElementById("parseResult").style.display = "none";
+  document.getElementById("formAlert").innerHTML = "";
+  parsedData = null;
+}
+
+function confirmReset() {
+  if (!confirm("정말로 모든 랭킹과 저장 코드를 초기화하시겠습니까?\n이 작업은 되돌릴 수 없습니다.")) return;
+  deleteCookie("bridge_ranking");
+  deleteCookie("bridge_saved_codes");
+  renderRanking();
+  renderSavedCodes();
+  alert("초기화 완료!");
+}
+
+// ─────────────────────────────────────────────────
+//  INIT
+// ─────────────────────────────────────────────────
+document.addEventListener("DOMContentLoaded", () => {
+  renderRanking();
+  renderSavedCodes();
+
+  // 저장된 닉네임 복원
+  const savedNick = loadNickname();
+  if (savedNick) lockNicknameInput(savedNick);
+
+  // Enter 키로 분석
+  document.getElementById("nameInput").addEventListener("keydown", e => {
+    if (e.key === "Enter") parseCode();
+  });
+  document.getElementById("codeInput").addEventListener("keydown", e => {
+    if (e.key === "Enter" && e.ctrlKey) parseCode();
+  });
+});
+</script>
+</body>
+</html>
