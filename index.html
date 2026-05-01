@@ -187,6 +187,58 @@
     100% { background-position: 300% center; }
   }
 
+  /* ─── User Chip (로그인 유저 표시) ─── */
+  #userChip {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 14px;
+    flex-wrap: wrap;
+  }
+
+  .user-avatar {
+    width: 26px; height: 26px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(168,85,247,0.5);
+    object-fit: cover;
+    background: var(--card2);
+  }
+
+  .user-email-badge {
+    font-size: 11px;
+    color: var(--purple);
+    background: rgba(168,85,247,0.08);
+    border: 1px solid rgba(168,85,247,0.3);
+    border-radius: 20px;
+    padding: 4px 10px;
+    font-weight: 600;
+    max-width: 180px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .btn-logout {
+    font-size: 10px;
+    font-weight: 700;
+    font-family: 'Noto Sans KR', sans-serif;
+    color: var(--text2);
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 4px 10px;
+    cursor: pointer;
+    transition: all 0.2s;
+    letter-spacing: 0.5px;
+  }
+
+  .btn-logout:hover {
+    border-color: #ff6666;
+    color: #ff9999;
+    background: rgba(255,80,80,0.07);
+  }
+
   /* ─── Tab Bar ─── */
   .tab-bar {
     display: flex;
@@ -590,7 +642,6 @@
 
   .podium-card:hover { transform: translateY(-4px); }
 
-  /* Animated border glow */
   .podium-card::before {
     content: '';
     position: absolute;
@@ -632,31 +683,21 @@
     box-shadow: 0 0 25px rgba(180,100,30,0.1);
   }
 
-  /* Gold rays for 1st */
   .podium-1 .podium-rays {
     position: absolute;
     top: 50%; left: 50%;
     width: 300px; height: 300px;
     transform: translate(-50%, -50%);
     background: conic-gradient(
-      rgba(255,215,0,0.04) 0deg,
-      transparent 20deg,
-      rgba(255,215,0,0.04) 40deg,
-      transparent 60deg,
-      rgba(255,215,0,0.04) 80deg,
-      transparent 100deg,
-      rgba(255,215,0,0.04) 120deg,
-      transparent 140deg,
-      rgba(255,215,0,0.04) 160deg,
-      transparent 180deg,
-      rgba(255,215,0,0.04) 200deg,
-      transparent 220deg,
-      rgba(255,215,0,0.04) 240deg,
-      transparent 260deg,
-      rgba(255,215,0,0.04) 280deg,
-      transparent 300deg,
-      rgba(255,215,0,0.04) 320deg,
-      transparent 340deg,
+      rgba(255,215,0,0.04) 0deg, transparent 20deg,
+      rgba(255,215,0,0.04) 40deg, transparent 60deg,
+      rgba(255,215,0,0.04) 80deg, transparent 100deg,
+      rgba(255,215,0,0.04) 120deg, transparent 140deg,
+      rgba(255,215,0,0.04) 160deg, transparent 180deg,
+      rgba(255,215,0,0.04) 200deg, transparent 220deg,
+      rgba(255,215,0,0.04) 240deg, transparent 260deg,
+      rgba(255,215,0,0.04) 280deg, transparent 300deg,
+      rgba(255,215,0,0.04) 320deg, transparent 340deg,
       rgba(255,215,0,0.04) 360deg
     );
     pointer-events: none;
@@ -682,13 +723,7 @@
     75%  { transform: translateY(-8px) rotate(2deg) scale(1.08); }
   }
 
-  .podium-rank-icon {
-    font-size: 28px;
-    display: block;
-    margin-bottom: 8px;
-    position: relative;
-    z-index: 1;
-  }
+  .podium-rank-icon { font-size: 28px; display: block; margin-bottom: 8px; position: relative; z-index: 1; }
 
   .podium-name {
     font-size: 20px;
@@ -712,22 +747,9 @@
   .podium-2 .podium-name { color: var(--silver); }
   .podium-3 .podium-name { color: var(--bronze); }
 
-  .podium-equipped-title {
-    font-size: 11px;
-    color: var(--text2);
-    margin-bottom: 10px;
-    min-height: 16px;
-    position: relative;
-    z-index: 1;
-  }
+  .podium-equipped-title { font-size: 11px; color: var(--text2); margin-bottom: 10px; min-height: 16px; position: relative; z-index: 1; }
 
-  .podium-score {
-    font-size: 26px;
-    font-weight: 900;
-    margin-bottom: 4px;
-    position: relative;
-    z-index: 1;
-  }
+  .podium-score { font-size: 26px; font-weight: 900; margin-bottom: 4px; position: relative; z-index: 1; }
 
   .podium-1 .podium-score { color: #FFE44D; text-shadow: 0 0 20px rgba(255,228,77,0.5); }
   .podium-2 .podium-score { color: #d8d8d8; text-shadow: 0 0 12px rgba(200,200,200,0.3); }
@@ -737,7 +759,6 @@
 
   .rank-map-scores { display: flex; gap: 4px; justify-content: center; flex-wrap: wrap; margin-bottom: 10px; position: relative; z-index: 1; }
 
-  /* ─── Podium Sub Sections ─── */
   .podium-sub-section {
     background: rgba(255,255,255,0.04);
     border: 1px solid rgba(255,255,255,0.07);
@@ -761,7 +782,6 @@
     gap: 4px;
   }
 
-  /* ─── Title Badges ─── */
   .title-badges { display: flex; flex-wrap: wrap; gap: 5px; }
 
   .title-badge {
@@ -789,7 +809,6 @@
     50%      { box-shadow: 0 0 14px rgba(255,215,0,0.55); }
   }
 
-  /* ─── Result Grid ─── */
   #parseResult { display: none; }
 
   .result-grid {
@@ -808,25 +827,11 @@
 
   .result-stat:hover { border-color: rgba(255,215,0,0.3); }
 
-  .result-stat-label {
-    font-size: 10px;
-    color: var(--text2);
-    font-weight: 700;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    margin-bottom: 6px;
-  }
-
+  .result-stat-label { font-size: 10px; color: var(--text2); font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 6px; }
   .result-stat-value { font-size: 20px; font-weight: 900; color: var(--text); }
   .result-stat-sub   { font-size: 11px; color: var(--text2); margin-top: 3px; }
 
-  /* ─── Progress Bar ─── */
-  .progress-bar-wrap {
-    height: 7px;
-    background: var(--bg3);
-    border-radius: 4px;
-    overflow: hidden;
-  }
+  .progress-bar-wrap { height: 7px; background: var(--bg3); border-radius: 4px; overflow: hidden; }
 
   .progress-bar-fill {
     height: 100%;
@@ -853,7 +858,6 @@
   .bar-red   { background: linear-gradient(90deg, #cc2222, #ff6622, #ff4444); }
   .bar-green { background: linear-gradient(90deg, #22aa22, #44ee66, #00ff88); }
 
-  /* ─── Empty State ─── */
   .empty-state { text-align: center; padding: 40px 20px; color: var(--text2); }
   .empty-state-icon { font-size: 42px; margin-bottom: 12px; animation: emptyBounce 2s ease-in-out infinite; }
   .empty-state-text { font-size: 14px; line-height: 1.7; }
@@ -863,7 +867,6 @@
     50%  { transform: translateY(-8px); }
   }
 
-  /* ─── Footer ─── */
   footer {
     text-align: center;
     color: var(--text2);
@@ -873,6 +876,309 @@
     position: relative;
     z-index: 1;
   }
+
+  /* ═══════════════════════════════════════
+     LOGIN OVERLAY
+  ═══════════════════════════════════════ */
+  #loginOverlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(7,7,15,0.95);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    animation: overlayIn 0.3s ease;
+  }
+
+  @keyframes overlayIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+
+  #loginOverlay.hidden {
+    animation: overlayOut 0.3s ease forwards;
+    pointer-events: none;
+  }
+
+  @keyframes overlayOut {
+    from { opacity: 1; }
+    to   { opacity: 0; }
+  }
+
+  .login-modal {
+    width: 100%;
+    max-width: 360px;
+    background: var(--card);
+    border: 1px solid rgba(168,85,247,0.3);
+    border-radius: 24px;
+    padding: 32px 26px;
+    box-shadow:
+      0 0 0 1px rgba(168,85,247,0.15),
+      0 0 60px rgba(168,85,247,0.12),
+      0 0 120px rgba(0,212,255,0.05);
+    animation: modalSlideUp 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .login-modal::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(168,85,247,0.04) 0%, rgba(0,212,255,0.02) 100%);
+    pointer-events: none;
+  }
+
+  @keyframes modalSlideUp {
+    from { opacity: 0; transform: translateY(30px) scale(0.95); }
+    to   { opacity: 1; transform: none; }
+  }
+
+  .login-logo {
+    text-align: center;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--gold);
+    background: rgba(255,215,0,0.07);
+    border: 1px solid rgba(255,215,0,0.3);
+    border-radius: 20px;
+    padding: 5px 14px;
+    display: inline-block;
+    margin-bottom: 14px;
+    animation: badgePulse 2.5s ease-in-out infinite;
+  }
+
+  .login-header {
+    text-align: center;
+    margin-bottom: 28px;
+  }
+
+  .login-title {
+    font-size: 22px;
+    font-weight: 900;
+    background: linear-gradient(135deg, #a855f7, #00d4ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 6px;
+  }
+
+  .login-subtitle {
+    font-size: 12px;
+    color: var(--text2);
+  }
+
+  /* Google 버튼 */
+  .btn-google {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 13px 18px;
+    background: #fff;
+    color: #333;
+    border: none;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 700;
+    font-family: 'Noto Sans KR', sans-serif;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 4px 16px rgba(255,255,255,0.1);
+    margin-bottom: 16px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn-google::before {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 100%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(0,0,0,0.06), transparent);
+    transition: left 0.4s;
+  }
+
+  .btn-google:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(255,255,255,0.2);
+  }
+
+  .btn-google:hover::before { left: 100%; }
+  .btn-google:active { transform: none; }
+
+  .google-icon {
+    width: 20px; height: 20px;
+    flex-shrink: 0;
+  }
+
+  /* 구분선 */
+  .login-divider {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 16px 0;
+    color: var(--text2);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1px;
+  }
+
+  .login-divider::before,
+  .login-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* 입력 필드 */
+  .login-input {
+    width: 100%;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    color: var(--text);
+    font-size: 14px;
+    font-family: 'Noto Sans KR', sans-serif;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    margin-bottom: 10px;
+  }
+
+  .login-input:focus {
+    border-color: var(--purple);
+    box-shadow: 0 0 0 3px rgba(168,85,247,0.12);
+  }
+
+  .login-input::placeholder { color: var(--text2); opacity: 0.6; }
+
+  /* 로그인 버튼 그룹 */
+  .login-btn-group {
+    display: flex;
+    gap: 8px;
+    margin-top: 4px;
+  }
+
+  .btn-login-primary {
+    flex: 2;
+    padding: 13px 18px;
+    background: linear-gradient(135deg, #a855f7, #7c3aed);
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 700;
+    font-family: 'Noto Sans KR', sans-serif;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 4px 18px rgba(168,85,247,0.3);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn-login-primary::before {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 100%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+    transition: left 0.4s;
+  }
+
+  .btn-login-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 28px rgba(168,85,247,0.5);
+  }
+
+  .btn-login-primary:hover::before { left: 100%; }
+
+  .btn-register-toggle {
+    flex: 1;
+    padding: 13px 12px;
+    background: transparent;
+    color: var(--text2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 700;
+    font-family: 'Noto Sans KR', sans-serif;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .btn-register-toggle:hover {
+    border-color: var(--purple);
+    color: var(--purple);
+    background: rgba(168,85,247,0.06);
+  }
+
+  /* 에러 메시지 */
+  #loginError {
+    min-height: 0;
+    margin-top: 10px;
+    font-size: 12px;
+    font-weight: 600;
+    text-align: center;
+    color: #ff8080;
+    animation: alertIn 0.2s ease;
+  }
+
+  /* 로딩 스피너 (로그인 대기) */
+  .login-spinner {
+    display: none;
+    width: 40px; height: 40px;
+    border: 3px solid rgba(168,85,247,0.2);
+    border-top-color: var(--purple);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    margin: 16px auto 0;
+  }
+
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+
+  /* 로딩 오버레이 (앱 초기화 대기) */
+  #appLoadingOverlay {
+    position: fixed;
+    inset: 0;
+    background: var(--bg);
+    z-index: 9998;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+  }
+
+  .app-loading-icon {
+    font-size: 48px;
+    animation: crownDance 2s ease-in-out infinite;
+  }
+
+  .app-loading-text {
+    font-size: 13px;
+    color: var(--text2);
+    font-weight: 600;
+    letter-spacing: 1px;
+  }
+
+  .app-loading-spinner {
+    width: 36px; height: 36px;
+    border: 3px solid rgba(255,215,0,0.15);
+    border-top-color: var(--gold);
+    border-radius: 50%;
+    animation: spin 0.9s linear infinite;
+  }
+
 </style>
 </head>
 <body>
@@ -885,6 +1191,54 @@
 <div class="orb orb-3"></div>
 <div class="orb orb-4"></div>
 
+<!-- ═══ 앱 초기화 로딩 ═══ -->
+<div id="appLoadingOverlay">
+  <div class="app-loading-icon">⚡</div>
+  <div class="app-loading-spinner"></div>
+  <div class="app-loading-text">연결 중...</div>
+</div>
+
+<!-- ═══ 로그인 모달 ═══ -->
+<div id="loginOverlay" style="display:none;">
+  <div class="login-modal">
+    <div style="text-align:center;margin-bottom:20px;">
+      <div class="login-logo">⚡ Minecraft Bridge</div>
+      <div class="login-header">
+        <div class="login-title" id="loginModeTitle">로그인</div>
+        <div class="login-subtitle" id="loginModeSubtitle">계정으로 기록을 저장하세요</div>
+      </div>
+    </div>
+
+    <!-- Google 로그인 -->
+    <button class="btn-google" id="googleLoginBtn">
+      <svg class="google-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
+        <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+        <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/>
+        <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+      </svg>
+      Google로 계속하기
+    </button>
+
+    <div class="login-divider">또는</div>
+
+    <input class="login-input" type="email"    id="loginEmail"    placeholder="이메일 주소">
+    <input class="login-input" type="password" id="loginPassword" placeholder="비밀번호 (6자 이상)">
+
+    <div id="registerNameWrap" style="display:none;">
+      <input class="login-input" type="text" id="registerDisplayName" placeholder="표시 이름 (닉네임)">
+    </div>
+
+    <div class="login-btn-group">
+      <button class="btn-login-primary" id="emailAuthBtn">🔑 로그인</button>
+      <button class="btn-register-toggle" id="toggleModeBtn">회원가입</button>
+    </div>
+
+    <div class="login-spinner" id="loginSpinner"></div>
+    <div id="loginError"></div>
+  </div>
+</div>
+
 <div class="page-wrapper">
 
   <!-- ═══ HEADER ═══ -->
@@ -893,6 +1247,13 @@
     <h1>해정이의 스피드런</h1>
     <p class="sub-title">코드를 입력하고 기록을 등록하세요</p>
     <div class="divider"></div>
+
+    <!-- 유저 칩 -->
+    <div id="userChip">
+      <img id="userAvatar" class="user-avatar" src="" alt="avatar" style="display:none;">
+      <span class="user-email-badge" id="userEmailText"></span>
+      <button class="btn-logout" onclick="logoutUser()">로그아웃</button>
+    </div>
   </header>
 
   <!-- ═══ TAB BAR ═══ -->
@@ -914,13 +1275,11 @@
       <span class="rank-count" id="rankCount"></span>
     </div>
 
-    <!-- 4위 이하 -->
     <div class="section">
       <div class="section-title">📋 전체 순위</div>
       <div class="rank-list" id="rankList"></div>
     </div>
 
-    <!-- 1,2,3위 → 맨 아래 -->
     <div class="podium-section" id="podiumSection" style="display:none;">
       <div class="podium-section-header">
         <div class="podium-hall-title">✨ 명예의 전당 ✨</div>
@@ -943,7 +1302,7 @@
 
           <div>
             <label style="font-size:11px;color:var(--text2);display:block;margin-bottom:7px;letter-spacing:1px;font-weight:700;text-transform:uppercase;">V2 저장 코드</label>
-            <textarea class="code-input" id="codeInput" rows="3" placeholder="예: 2|1z4k|0|f|..."></textarea>
+            <textarea class="code-input" id="codeInput" rows="3" placeholder="예: 2|1z4k|0|f|f|a|lflr|2gosa7|3k8p1"></textarea>
           </div>
 
           <div>
@@ -961,12 +1320,10 @@
       </div>
     </div>
 
-    <!-- 분석 결과 (별도 섹션들) -->
     <div id="parseResult" style="display:none;">
 
       <div class="glow-line"></div>
 
-      <!-- 점수 요약 -->
       <div class="section">
         <div class="section-title">📊 분석 결과</div>
         <div class="card" style="background:var(--bg3);">
@@ -974,13 +1331,11 @@
         </div>
       </div>
 
-      <!-- 칭호 (별도 섹션) -->
       <div class="section">
         <div class="section-title">🏷️ 칭호</div>
         <div class="card" style="background:var(--bg3);" id="titleSection"></div>
       </div>
 
-      <!-- 버튼 찾기 (별도 섹션) -->
       <div class="section">
         <div class="section-title">🔘 버튼 찾기</div>
         <div class="card" style="background:var(--bg3);" id="buttonSection"></div>
@@ -1016,7 +1371,7 @@
     <div class="section">
       <div class="section-title">⚠️ 데이터 관리</div>
       <div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:12px;">
-        <span style="font-size:12px;color:var(--text2);flex:1;">랭킹 및 저장 코드를 모두 삭제합니다.</span>
+        <span style="font-size:12px;color:var(--text2);flex:1;">내 저장 코드를 모두 삭제합니다.</span>
         <button class="btn btn-red" onclick="confirmReset()">🗑 초기화</button>
       </div>
     </div>
@@ -1025,12 +1380,36 @@
 
 </div><!-- /.page-wrapper -->
 
-<footer>⚡ 해정이의 스피드런 · 마크 Bridge 전용 · 쿠키 기반 저장</footer>
+<footer>⚡ 해정이의 스피드런 · 마크 Bridge 전용 · Firebase 실시간 저장</footer>
 
 <!-- ══════════════════════════════════════════════════════════
-     SCRIPT
+     FIREBASE & SCRIPT
 ══════════════════════════════════════════════════════════ -->
-<script>
+<script type="module">
+// ─────────────────────────────────────────────────
+//  FIREBASE INIT
+// ─────────────────────────────────────────────────
+import { initializeApp }                                       from "https://www.gstatic.com/firebasejs/11.1.0/firebase-app.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup,
+         signInWithEmailAndPassword, createUserWithEmailAndPassword,
+         signOut, onAuthStateChanged, updateProfile }         from "https://www.gstatic.com/firebasejs/11.1.0/firebase-auth.js";
+import { getDatabase, ref, set, get, onValue, remove, push } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-database.js";
+
+const firebaseConfig = {
+  apiKey:            "AIzaSyAzBB2bEODgb8Fo7ZaHtkQbHNvtxWnmz5s",
+  authDomain:        "speed-save.firebaseapp.com",
+  databaseURL:       "https://speed-save-default-rtdb.firebaseio.com",
+  projectId:         "speed-save",
+  storageBucket:     "speed-save.firebasestorage.app",
+  messagingSenderId: "367047882888",
+  appId:             "1:367047882888:web:a4be08c248e71c4060073d",
+  measurementId:     "G-WBB3RYVJ22"
+};
+
+const app  = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db   = getDatabase(app);
+
 // ─────────────────────────────────────────────────
 //  CONFIG
 // ─────────────────────────────────────────────────
@@ -1038,11 +1417,11 @@ const V2_ACH_ORDER = [
   "map1_beginner","map1_normal","map1_expert","map1_master","map1_secret",
   "map2_beginner","map2_normal","map2_expert","map2_master","map2_secret","map2_hidden"
 ];
-const V2_TITLE_ORDER = [...V2_ACH_ORDER];
+const V2_TITLE_ORDER     = [...V2_ACH_ORDER];
 const SECRET_TAGS_COUNT  = 20;
 const SECRET_TAGS2_COUNT = 27;
-const BASE_SCORE       = 100000;
-const SCORE_DECAY_RATE = 0.5;
+const BASE_SCORE         = 100000;
+const SCORE_DECAY_RATE   = 0.5;
 
 const TITLE_CONFIG = {
   map1_beginner: { display: "[들판의 새싹]",           color: "badge-white"  },
@@ -1059,61 +1438,51 @@ const TITLE_CONFIG = {
 };
 
 // ─────────────────────────────────────────────────
+//  APP STATE
+// ─────────────────────────────────────────────────
+let currentUser       = null;
+let rankingCache      = [];
+let savedCodesCache   = [];
+let nicknameCache     = null;
+let currentFilter     = "total";
+let parsedData        = null;
+let rankingUnsubscribe = null;
+let isRegisterMode    = false;
+
+// ─────────────────────────────────────────────────
 //  PARTICLE BACKGROUND
 // ─────────────────────────────────────────────────
 (function () {
   const cvs = document.getElementById("particleCanvas");
   const ctx = cvs.getContext("2d");
   let W, H, pts = [];
-
   const COLORS = ['#FFD700','#FF8C00','#FF6BFF','#00d4ff','#a855f7','#ffffff','#39ff14'];
 
-  function resize() {
-    W = cvs.width  = window.innerWidth;
-    H = cvs.height = window.innerHeight;
-  }
+  function resize() { W = cvs.width = window.innerWidth; H = cvs.height = window.innerHeight; }
 
   function mkPt() {
-    return {
-      x: Math.random() * W,
-      y: Math.random() * H,
-      r: Math.random() * 1.8 + 0.4,
-      vx: (Math.random() - 0.5) * 0.35,
-      vy: (Math.random() - 0.5) * 0.35,
-      a: Math.random() * 0.6 + 0.2,
-      ph: Math.random() * Math.PI * 2,
-      spd: Math.random() * 0.018 + 0.008,
-      col: COLORS[Math.floor(Math.random() * COLORS.length)],
-    };
+    return { x: Math.random()*W, y: Math.random()*H, r: Math.random()*1.8+0.4,
+             vx: (Math.random()-0.5)*0.35, vy: (Math.random()-0.5)*0.35,
+             a: Math.random()*0.6+0.2, ph: Math.random()*Math.PI*2,
+             spd: Math.random()*0.018+0.008, col: COLORS[Math.floor(Math.random()*COLORS.length)] };
   }
 
-  function init() { resize(); pts = Array.from({length: 90}, mkPt); }
+  function init() { resize(); pts = Array.from({length:90}, mkPt); }
 
   function tick() {
-    ctx.clearRect(0, 0, W, H);
+    ctx.clearRect(0,0,W,H);
     pts.forEach(p => {
-      p.x += p.vx; p.y += p.vy; p.ph += p.spd;
-      if (p.x < 0) p.x = W; if (p.x > W) p.x = 0;
-      if (p.y < 0) p.y = H; if (p.y > H) p.y = 0;
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-      ctx.fillStyle = p.col;
-      ctx.globalAlpha = p.a * (0.5 + 0.5 * Math.sin(p.ph));
-      ctx.fill();
-
-      // tiny glow
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, p.r * 2.5, 0, Math.PI * 2);
-      ctx.fillStyle = p.col;
-      ctx.globalAlpha = p.a * 0.08 * (0.5 + 0.5 * Math.sin(p.ph));
-      ctx.fill();
+      p.x+=p.vx; p.y+=p.vy; p.ph+=p.spd;
+      if(p.x<0)p.x=W; if(p.x>W)p.x=0; if(p.y<0)p.y=H; if(p.y>H)p.y=0;
+      ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      ctx.fillStyle=p.col; ctx.globalAlpha=p.a*(0.5+0.5*Math.sin(p.ph)); ctx.fill();
+      ctx.beginPath(); ctx.arc(p.x,p.y,p.r*2.5,0,Math.PI*2);
+      ctx.fillStyle=p.col; ctx.globalAlpha=p.a*0.08*(0.5+0.5*Math.sin(p.ph)); ctx.fill();
     });
-    ctx.globalAlpha = 1;
+    ctx.globalAlpha=1;
     requestAnimationFrame(tick);
   }
-
-  init();
-  tick();
+  init(); tick();
   window.addEventListener("resize", init);
 })();
 
@@ -1123,46 +1492,29 @@ const TITLE_CONFIG = {
 function launchConfetti() {
   const cvs = document.getElementById("confettiCanvas");
   const ctx = cvs.getContext("2d");
-  cvs.width  = window.innerWidth;
-  cvs.height = window.innerHeight;
-
+  cvs.width = window.innerWidth; cvs.height = window.innerHeight;
   const COLS = ['#FFD700','#FF6BFF','#00d4ff','#a855f7','#ff8844','#44ff88','#ffffff','#FF4500'];
-
-  const pieces = Array.from({length: 140}, () => ({
-    x: Math.random() * cvs.width,
-    y: -10 - Math.random() * 80,
-    vy: Math.random() * 3 + 2,
-    vx: (Math.random() - 0.5) * 3,
-    w: Math.random() * 9 + 5,
-    h: Math.random() * 5 + 3,
-    rot: Math.random() * Math.PI * 2,
-    rotV: (Math.random() - 0.5) * 0.18,
-    col: COLS[Math.floor(Math.random() * COLS.length)],
-    swing: Math.random() * 0.04 + 0.01,
-    swingPh: Math.random() * Math.PI * 2,
+  const pieces = Array.from({length:140}, () => ({
+    x:Math.random()*cvs.width, y:-10-Math.random()*80,
+    vy:Math.random()*3+2, vx:(Math.random()-0.5)*3,
+    w:Math.random()*9+5, h:Math.random()*5+3,
+    rot:Math.random()*Math.PI*2, rotV:(Math.random()-0.5)*0.18,
+    col:COLS[Math.floor(Math.random()*COLS.length)],
+    swing:Math.random()*0.04+0.01, swingPh:Math.random()*Math.PI*2
   }));
-
-  let frame = 0, maxF = 200;
-
+  let frame=0, maxF=200;
   function draw() {
-    ctx.clearRect(0, 0, cvs.width, cvs.height);
-    const fade = Math.min(1, (maxF - frame) / 50);
-    pieces.forEach(p => {
-      p.y += p.vy;
-      p.swingPh += p.swing;
-      p.x += p.vx + Math.sin(p.swingPh) * 1.5;
-      p.rot += p.rotV;
-      ctx.save();
-      ctx.translate(p.x, p.y);
-      ctx.rotate(p.rot);
-      ctx.fillStyle = p.col;
-      ctx.globalAlpha = fade;
-      ctx.fillRect(-p.w/2, -p.h/2, p.w, p.h);
-      ctx.restore();
+    ctx.clearRect(0,0,cvs.width,cvs.height);
+    const fade=Math.min(1,(maxF-frame)/50);
+    pieces.forEach(p=>{
+      p.y+=p.vy; p.swingPh+=p.swing; p.x+=p.vx+Math.sin(p.swingPh)*1.5; p.rot+=p.rotV;
+      ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.rot);
+      ctx.fillStyle=p.col; ctx.globalAlpha=fade;
+      ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h); ctx.restore();
     });
     frame++;
-    if (frame < maxF) requestAnimationFrame(draw);
-    else ctx.clearRect(0, 0, cvs.width, cvs.height);
+    if(frame<maxF) requestAnimationFrame(draw);
+    else ctx.clearRect(0,0,cvs.width,cvs.height);
   }
   draw();
 }
@@ -1172,8 +1524,7 @@ function launchConfetti() {
 // ─────────────────────────────────────────────────
 function crcHash(str) {
   let h = 5381;
-  for (let i = 0; i < str.length; i++)
-    h = (Math.imul(h, 33) ^ str.charCodeAt(i)) >>> 0;
+  for (let i=0; i<str.length; i++) h = (Math.imul(h,33) ^ str.charCodeAt(i)) >>> 0;
   return h.toString(36);
 }
 
@@ -1183,78 +1534,254 @@ function crcHash(str) {
 function parseV2Code(raw) {
   const code = raw.trim();
   if (!code.startsWith("2|")) return { ok: false };
-
   const parts = code.split("|");
   if (parts.length !== 9) return { ok: false };
+  const payload = parts.slice(0,8).join("|");
+  if (parts[8] !== crcHash(payload)) return { ok: false };
 
-  const payload     = parts.slice(0, 8).join("|");
-  const expectedCrc = crcHash(payload);
-  if (parts[8] !== expectedCrc) return { ok: false };
+  const score1    = parseInt(parts[1],36);
+  const score2    = parseInt(parts[2],36);
+  const achMask   = parseInt(parts[3],36);
+  const titleMask = parseInt(parts[4],36);
+  const equippedV = parseInt(parts[5],36);
+  const btn1Mask  = parseInt(parts[6],36);
+  const btn2Mask  = parseInt(parts[7],36);
 
-  const score1      = parseInt(parts[1], 36);
-  const score2      = parseInt(parts[2], 36);
-  const achMask     = parseInt(parts[3], 36);
-  const titleMask   = parseInt(parts[4], 36);
-  const equippedVal = parseInt(parts[5], 36);
-  const btn1Mask    = parseInt(parts[6], 36);
-  const btn2Mask    = parseInt(parts[7], 36);
+  if ([score1,score2,achMask,titleMask,equippedV,btn1Mask,btn2Mask].some(isNaN)) return { ok:false };
 
-  if ([score1,score2,achMask,titleMask,equippedVal,btn1Mask,btn2Mask].some(isNaN))
-    return { ok: false };
+  const achievements = V2_ACH_ORDER.filter((_,i)=>(achMask>>i)&1);
+  const titles       = V2_TITLE_ORDER.filter((_,i)=>(titleMask>>i)&1);
+  const equipped     = equippedV < V2_TITLE_ORDER.length ? V2_TITLE_ORDER[equippedV] : null;
 
-  const achievements = V2_ACH_ORDER.filter((_,i) => (achMask >> i) & 1);
-  const titles       = V2_TITLE_ORDER.filter((_,i) => (titleMask >> i) & 1);
-  const equipped     = equippedVal < V2_TITLE_ORDER.length ? V2_TITLE_ORDER[equippedVal] : null;
+  let btn1Count=0, btn2Count=0;
+  for(let i=0;i<SECRET_TAGS_COUNT; i++) if((btn1Mask>>i)&1) btn1Count++;
+  for(let i=0;i<SECRET_TAGS2_COUNT;i++) if((btn2Mask>>i)&1) btn2Count++;
 
-  let btn1Count = 0, btn2Count = 0;
-  for (let i = 0; i < SECRET_TAGS_COUNT;  i++) if ((btn1Mask >> i) & 1) btn1Count++;
-  for (let i = 0; i < SECRET_TAGS2_COUNT; i++) if ((btn2Mask >> i) & 1) btn2Count++;
+  const toTime = s => s>0 ? ((BASE_SCORE-s)/(1000*SCORE_DECAY_RATE)).toFixed(2)+"초" : "-";
 
-  const toTime = s => s > 0 ? ((BASE_SCORE - s) / (1000 * SCORE_DECAY_RATE)).toFixed(2) + "초" : "-";
+  return { ok:true, score1, score2, time1:toTime(score1), time2:toTime(score2),
+           achievements, titles, equipped, btn1Count, btn2Count,
+           totalScore: score1+score2, rawCode: code };
+}
 
-  return {
-    ok: true,
-    score1, score2,
-    time1: toTime(score1), time2: toTime(score2),
-    achievements, titles, equipped,
-    btn1Count, btn2Count,
-    totalScore: score1 + score2,
-    rawCode: code,
+// ─────────────────────────────────────────────────
+//  FIREBASE KEY HELPER
+// ─────────────────────────────────────────────────
+function safeKey(name) {
+  // Firebase RTDB 키에 사용할 수 없는 문자 제거
+  return encodeURIComponent(name).replace(/\./g,"__dot__");
+}
+
+// ─────────────────────────────────────────────────
+//  AUTH STATE LISTENER
+// ─────────────────────────────────────────────────
+onAuthStateChanged(auth, async (user) => {
+  hideAppLoading();
+  if (user) {
+    currentUser = user;
+    hideLoginOverlay();
+    showUserChip(user);
+    await loadUserData(user.uid);
+    setupRankingListener();
+    renderSavedCodes();
+    if (nicknameCache) lockNicknameInput(nicknameCache);
+  } else {
+    currentUser = null;
+    showLoginOverlay();
+    // 랭킹 리스너 해제
+    if (rankingUnsubscribe) { rankingUnsubscribe(); rankingUnsubscribe = null; }
+    hideUserChip();
+  }
+});
+
+// ─────────────────────────────────────────────────
+//  LOAD USER DATA FROM FIREBASE
+// ─────────────────────────────────────────────────
+async function loadUserData(uid) {
+  try {
+    const [nickSnap, codesSnap] = await Promise.all([
+      get(ref(db, `users/${uid}/nickname`)),
+      get(ref(db, `users/${uid}/savedCodes`))
+    ]);
+    nicknameCache   = nickSnap.exists()  ? nickSnap.val()               : null;
+    savedCodesCache = codesSnap.exists() ? (codesSnap.val() || [])      : [];
+    // 배열이 아닐 경우 변환 (Firebase는 배열을 객체로 저장할 수 있음)
+    if (!Array.isArray(savedCodesCache)) {
+      savedCodesCache = Object.values(savedCodesCache || {});
+    }
+  } catch(e) {
+    console.error("유저 데이터 로드 오류:", e);
+    nicknameCache   = null;
+    savedCodesCache = [];
+  }
+}
+
+// ─────────────────────────────────────────────────
+//  RANKING REAL-TIME LISTENER
+// ─────────────────────────────────────────────────
+function setupRankingListener() {
+  const rankRef = ref(db, "rankings");
+  rankingUnsubscribe = onValue(rankRef, (snapshot) => {
+    if (snapshot.exists()) {
+      const raw = snapshot.val();
+      rankingCache = Object.values(raw).filter(r => r && r.name);
+    } else {
+      rankingCache = [];
+    }
+    renderRanking();
+  });
+}
+
+// ─────────────────────────────────────────────────
+//  DATA SAVE FUNCTIONS
+// ─────────────────────────────────────────────────
+async function saveNicknameFB(name) {
+  if (!currentUser) return;
+  nicknameCache = name;
+  await set(ref(db, `users/${currentUser.uid}/nickname`), name);
+}
+
+async function saveSavedCodesFB(codes) {
+  if (!currentUser) return;
+  savedCodesCache = codes;
+  await set(ref(db, `users/${currentUser.uid}/savedCodes`), codes.length ? codes : null);
+}
+
+async function saveRankingRecord(record) {
+  const key = safeKey(record.name);
+  await set(ref(db, `rankings/${key}`), record);
+}
+
+async function deleteRankingRecord(name) {
+  const key = safeKey(name);
+  await remove(ref(db, `rankings/${key}`));
+}
+
+// ─────────────────────────────────────────────────
+//  UI HELPERS (LOGIN / OVERLAY)
+// ─────────────────────────────────────────────────
+function hideAppLoading() {
+  const el = document.getElementById("appLoadingOverlay");
+  if (el) { el.style.transition="opacity 0.3s"; el.style.opacity="0"; setTimeout(()=>el.remove(),300); }
+}
+
+function showLoginOverlay() {
+  const el = document.getElementById("loginOverlay");
+  el.style.display = "flex";
+  el.classList.remove("hidden");
+}
+
+function hideLoginOverlay() {
+  const el = document.getElementById("loginOverlay");
+  el.classList.add("hidden");
+  setTimeout(() => { el.style.display = "none"; }, 300);
+}
+
+function showUserChip(user) {
+  const chip    = document.getElementById("userChip");
+  const emailEl = document.getElementById("userEmailText");
+  const avatarEl= document.getElementById("userAvatar");
+  chip.style.display = "flex";
+  emailEl.textContent = user.displayName || user.email || "유저";
+  if (user.photoURL) {
+    avatarEl.src = user.photoURL;
+    avatarEl.style.display = "block";
+  } else {
+    avatarEl.style.display = "none";
+  }
+}
+
+function hideUserChip() {
+  document.getElementById("userChip").style.display = "none";
+}
+
+function setLoginSpinner(show) {
+  document.getElementById("loginSpinner").style.display = show ? "block" : "none";
+  document.getElementById("emailAuthBtn").disabled   = show;
+  document.getElementById("googleLoginBtn").disabled = show;
+}
+
+function setLoginError(msg) {
+  document.getElementById("loginError").textContent = msg;
+}
+
+// ─────────────────────────────────────────────────
+//  LOGIN MODE TOGGLE (로그인 ↔ 회원가입)
+// ─────────────────────────────────────────────────
+function setRegisterMode(flag) {
+  isRegisterMode = flag;
+  document.getElementById("loginModeTitle").textContent    = flag ? "회원가입" : "로그인";
+  document.getElementById("loginModeSubtitle").textContent = flag ? "새 계정을 만드세요" : "계정으로 기록을 저장하세요";
+  document.getElementById("emailAuthBtn").textContent      = flag ? "✨ 가입하기" : "🔑 로그인";
+  document.getElementById("toggleModeBtn").textContent     = flag ? "로그인" : "회원가입";
+  document.getElementById("registerNameWrap").style.display= flag ? "block" : "none";
+  setLoginError("");
+}
+
+// ─────────────────────────────────────────────────
+//  LOGIN ACTIONS
+// ─────────────────────────────────────────────────
+async function handleGoogleLogin() {
+  setLoginSpinner(true);
+  setLoginError("");
+  try {
+    const provider = new GoogleAuthProvider();
+    await signInWithPopup(auth, provider);
+    // onAuthStateChanged가 나머지 처리
+  } catch(e) {
+    setLoginError(getAuthErrorMsg(e.code));
+    setLoginSpinner(false);
+  }
+}
+
+async function handleEmailAuth() {
+  const email    = document.getElementById("loginEmail").value.trim();
+  const password = document.getElementById("loginPassword").value;
+  const dispName = document.getElementById("registerDisplayName").value.trim();
+
+  if (!email || !password) { setLoginError("이메일과 비밀번호를 입력해주세요."); return; }
+  if (isRegisterMode && password.length < 6) { setLoginError("비밀번호는 6자 이상이어야 합니다."); return; }
+
+  setLoginSpinner(true);
+  setLoginError("");
+  try {
+    if (isRegisterMode) {
+      const cred = await createUserWithEmailAndPassword(auth, email, password);
+      if (dispName) await updateProfile(cred.user, { displayName: dispName });
+    } else {
+      await signInWithEmailAndPassword(auth, email, password);
+    }
+  } catch(e) {
+    setLoginError(getAuthErrorMsg(e.code));
+    setLoginSpinner(false);
+  }
+}
+
+function getAuthErrorMsg(code) {
+  const msgs = {
+    "auth/email-already-in-use":    "이미 사용 중인 이메일입니다.",
+    "auth/invalid-email":           "올바른 이메일 형식이 아닙니다.",
+    "auth/weak-password":           "비밀번호가 너무 짧습니다.",
+    "auth/user-not-found":          "존재하지 않는 계정입니다.",
+    "auth/wrong-password":          "비밀번호가 틀렸습니다.",
+    "auth/invalid-credential":      "이메일 또는 비밀번호가 올바르지 않습니다.",
+    "auth/popup-closed-by-user":    "로그인 창이 닫혔습니다.",
+    "auth/network-request-failed":  "네트워크 오류가 발생했습니다.",
+    "auth/too-many-requests":       "잠시 후 다시 시도해주세요.",
   };
+  return msgs[code] || `오류가 발생했습니다. (${code})`;
 }
 
-// ─────────────────────────────────────────────────
-//  COOKIE HELPERS
-// ─────────────────────────────────────────────────
-function setCookie(name, value, days = 365) {
-  const exp = new Date(Date.now() + days * 86400000).toUTCString();
-  document.cookie = `${encodeURIComponent(name)}=${encodeURIComponent(value)};expires=${exp};path=/;SameSite=Lax`;
+async function logoutUser() {
+  if (!confirm("로그아웃 하시겠습니까?")) return;
+  // 닉네임 잠금 해제 (UI만)
+  const inp = document.getElementById("nameInput");
+  const msg = document.getElementById("nicknameLockMsg");
+  inp.disabled = false; inp.value = ""; msg.style.display = "none";
+  nicknameCache = null; savedCodesCache = []; parsedData = null;
+  resetForm();
+  await signOut(auth);
 }
-function getCookie(name) {
-  const key = encodeURIComponent(name) + "=";
-  const c   = document.cookie.split(";").find(s => s.trim().startsWith(key));
-  return c ? decodeURIComponent(c.trim().slice(key.length)) : null;
-}
-function deleteCookie(name) {
-  document.cookie = `${encodeURIComponent(name)}=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/`;
-}
-
-function saveRankingData(d) { setCookie("bridge_ranking", JSON.stringify(d)); }
-function loadRankingData() {
-  try { return JSON.parse(getCookie("bridge_ranking") || "[]"); } catch { return []; }
-}
-function saveSavedCodes(d) { setCookie("bridge_saved_codes", JSON.stringify(d)); }
-function loadSavedCodes() {
-  try { return JSON.parse(getCookie("bridge_saved_codes") || "[]"); } catch { return []; }
-}
-function loadNickname() { return getCookie("bridge_nickname") || null; }
-function saveNickname(n) { setCookie("bridge_nickname", n, 3650); }
-
-// ─────────────────────────────────────────────────
-//  STATE
-// ─────────────────────────────────────────────────
-let currentFilter = "total";
-let parsedData    = null;
 
 // ─────────────────────────────────────────────────
 //  TABS
@@ -1264,8 +1791,7 @@ function switchTab(tab, btn) {
   document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
   document.getElementById(`tab-${tab}`).classList.add("active");
   if (btn) btn.classList.add("active");
-  if (tab === "ranking") renderRanking();
-  if (tab === "save")    renderSavedCodes();
+  if (tab === "save") renderSavedCodes();
 }
 
 function switchTabById(tab) {
@@ -1273,7 +1799,6 @@ function switchTabById(tab) {
   document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
   document.getElementById(`tab-${tab}`).classList.add("active");
   document.querySelectorAll(".tab-btn")[0].classList.add("active");
-  renderRanking();
 }
 
 // ─────────────────────────────────────────────────
@@ -1282,9 +1807,7 @@ function switchTabById(tab) {
 function lockNicknameInput(name) {
   const inp = document.getElementById("nameInput");
   const msg = document.getElementById("nicknameLockMsg");
-  inp.value    = name;
-  inp.disabled = true;
-  msg.style.display = "flex";
+  inp.value = name; inp.disabled = true; msg.style.display = "flex";
 }
 
 // ─────────────────────────────────────────────────
@@ -1295,39 +1818,31 @@ function parseCode() {
   const alertEl  = document.getElementById("formAlert");
   const resultEl = document.getElementById("parseResult");
 
-  if (!raw.trim()) {
-    showAlert(alertEl, "error", "⚠️ 코드를 입력해주세요.");
-    resultEl.style.display = "none";
-    return;
-  }
+  if (!raw.trim()) { showAlert(alertEl,"error","⚠️ 코드를 입력해주세요."); resultEl.style.display="none"; return; }
 
   const result = parseV2Code(raw);
-
   if (!result.ok) {
-    showAlert(alertEl, "error", "🚨 위변조가 감지되었습니다.");
-    resultEl.style.display = "none";
-    parsedData = null;
-    return;
+    showAlert(alertEl,"error","🚨 위변조가 감지되었습니다.");
+    resultEl.style.display = "none"; parsedData = null; return;
   }
 
   parsedData = result;
   alertEl.innerHTML = "";
   renderParseResult(result);
   resultEl.style.display = "block";
-  resultEl.scrollIntoView({ behavior: "smooth", block: "start" });
+  resultEl.scrollIntoView({ behavior:"smooth", block:"start" });
 }
 
 function renderParseResult(r) {
-  // ── 점수 그리드
   document.getElementById("resultGrid").innerHTML = `
     <div class="result-stat">
       <div class="result-stat-label">🔴 평지 맵</div>
-      <div class="result-stat-value">${r.score1 > 0 ? r.score1.toLocaleString() : "없음"}</div>
+      <div class="result-stat-value">${r.score1>0?r.score1.toLocaleString():"없음"}</div>
       <div class="result-stat-sub">${r.time1}</div>
     </div>
     <div class="result-stat">
       <div class="result-stat-label">🟢 동굴 맵</div>
-      <div class="result-stat-value">${r.score2 > 0 ? r.score2.toLocaleString() : "없음"}</div>
+      <div class="result-stat-value">${r.score2>0?r.score2.toLocaleString():"없음"}</div>
       <div class="result-stat-sub">${r.time2}</div>
     </div>
     <div class="result-stat">
@@ -1342,55 +1857,43 @@ function renderParseResult(r) {
     </div>
   `;
 
-  // ── 칭호 섹션 (독립 카드)
   const titleSec = document.getElementById("titleSection");
   if (r.titles.length > 0) {
     const equippedCfg = r.equipped ? TITLE_CONFIG[r.equipped] : null;
     const equippedHtml = equippedCfg
-      ? `<div style="margin-bottom:10px;padding:8px 12px;background:rgba(255,215,0,0.07);border:1px solid rgba(255,215,0,0.3);border-radius:8px;font-size:12px;color:var(--gold);font-weight:700;">
-           ✔ 장착 중: ${escHtml(equippedCfg.display)}
-         </div>`
-      : '';
+      ? `<div style="margin-bottom:10px;padding:8px 12px;background:rgba(255,215,0,0.07);border:1px solid rgba(255,215,0,0.3);border-radius:8px;font-size:12px;color:var(--gold);font-weight:700;">✔ 장착 중: ${escHtml(equippedCfg.display)}</div>` : '';
     const badges = r.titles.map(id => {
-      const cfg      = TITLE_CONFIG[id];
-      const isEquip  = id === r.equipped;
-      return `<span class="title-badge ${cfg?.color||'badge-white'}">${isEquip ? "✔ " : ""}${escHtml(cfg?.display || id)}</span>`;
+      const cfg = TITLE_CONFIG[id]; const isEquip = id===r.equipped;
+      return `<span class="title-badge ${cfg?.color||'badge-white'}">${isEquip?"✔ ":""}${escHtml(cfg?.display||id)}</span>`;
     }).join("");
     titleSec.innerHTML = `${equippedHtml}<div class="title-badges">${badges}</div>`;
   } else {
     titleSec.innerHTML = `<div style="font-size:13px;color:var(--text2);text-align:center;padding:14px 0;">보유한 칭호가 없습니다.</div>`;
   }
 
-  // ── 버튼 찾기 섹션 (독립 카드)
   const btnSec = document.getElementById("buttonSection");
-  const pct1   = (r.btn1Count / SECRET_TAGS_COUNT  * 100).toFixed(1);
-  const pct2   = (r.btn2Count / SECRET_TAGS2_COUNT * 100).toFixed(1);
+  const pct1 = (r.btn1Count/SECRET_TAGS_COUNT*100).toFixed(1);
+  const pct2 = (r.btn2Count/SECRET_TAGS2_COUNT*100).toFixed(1);
   btnSec.innerHTML = `
     <div style="display:flex;flex-direction:column;gap:14px;">
       <div>
         <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:6px;font-weight:600;">
           <span>🔴 평지 맵</span>
           <span style="color:${r.btn1Count===SECRET_TAGS_COUNT?'var(--gold)':'var(--text2)'}">
-            ${r.btn1Count} / ${SECRET_TAGS_COUNT}
-            ${r.btn1Count===SECRET_TAGS_COUNT?' 🎉 완료!':''}
+            ${r.btn1Count}/${SECRET_TAGS_COUNT}${r.btn1Count===SECRET_TAGS_COUNT?' 🎉 완료!':''}
           </span>
         </div>
-        <div class="progress-bar-wrap">
-          <div class="progress-bar-fill bar-red" style="width:${pct1}%"></div>
-        </div>
+        <div class="progress-bar-wrap"><div class="progress-bar-fill bar-red" style="width:${pct1}%"></div></div>
         <div style="font-size:10px;color:var(--text2);margin-top:4px;text-align:right;">${pct1}%</div>
       </div>
       <div>
         <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:6px;font-weight:600;">
           <span>🟢 동굴 맵</span>
           <span style="color:${r.btn2Count===SECRET_TAGS2_COUNT?'var(--gold)':'var(--text2)'}">
-            ${r.btn2Count} / ${SECRET_TAGS2_COUNT}
-            ${r.btn2Count===SECRET_TAGS2_COUNT?' 🎉 완료!':''}
+            ${r.btn2Count}/${SECRET_TAGS2_COUNT}${r.btn2Count===SECRET_TAGS2_COUNT?' 🎉 완료!':''}
           </span>
         </div>
-        <div class="progress-bar-wrap">
-          <div class="progress-bar-fill bar-green" style="width:${pct2}%"></div>
-        </div>
+        <div class="progress-bar-wrap"><div class="progress-bar-fill bar-green" style="width:${pct2}%"></div></div>
         <div style="font-size:10px;color:var(--text2);margin-top:4px;text-align:right;">${pct2}%</div>
       </div>
     </div>
@@ -1400,73 +1903,73 @@ function renderParseResult(r) {
 // ─────────────────────────────────────────────────
 //  REGISTER
 // ─────────────────────────────────────────────────
-function registerRecord() {
+async function registerRecord() {
   const alertEl = document.getElementById("formAlert");
   const nameEl  = document.getElementById("nameInput");
   const name    = nameEl.value.trim();
 
-  if (!parsedData) { showAlert(alertEl, "error", "⚠️ 먼저 코드를 분석해주세요."); return; }
-  if (!name)       { showAlert(alertEl, "error", "⚠️ 닉네임을 입력해주세요."); return; }
+  if (!currentUser) { showAlert(alertEl,"error","⚠️ 로그인이 필요합니다."); return; }
+  if (!parsedData)  { showAlert(alertEl,"error","⚠️ 먼저 코드를 분석해주세요."); return; }
+  if (!name)        { showAlert(alertEl,"error","⚠️ 닉네임을 입력해주세요."); return; }
 
-  // 닉네임 영구 저장 (최초 1회)
-  const savedNick = loadNickname();
-  if (!savedNick) {
-    saveNickname(name);
-    lockNicknameInput(name);
-  }
+  const btn = document.getElementById("registerBtn");
+  btn.disabled = true; btn.textContent = "⏳ 저장 중...";
 
-  const ranking = loadRankingData();
-  const existIdx = ranking.findIndex(r => r.name === name);
-
-  if (existIdx >= 0) {
-    // ── 맵별 최고 기록으로 갱신
-    const prev      = ranking[existIdx];
-    const newScore1 = Math.max(prev.score1 || 0, parsedData.score1 || 0);
-    const newScore2 = Math.max(prev.score2 || 0, parsedData.score2 || 0);
-    const newTotal  = newScore1 + newScore2;
-    const improved  = newScore1 > (prev.score1||0) || newScore2 > (prev.score2||0);
-
-    if (!improved) {
-      showAlert(alertEl, "info", "ℹ️ 이전 기록이 더 높습니다. 기존 기록을 유지합니다.");
-      return;
+  try {
+    // 닉네임 영구 저장 (최초 1회)
+    if (!nicknameCache) {
+      await saveNicknameFB(name);
+      lockNicknameInput(name);
     }
 
-    ranking[existIdx] = {
-      name,
-      score1: newScore1,
-      score2: newScore2,
-      totalScore: newTotal,
-      titles:       parsedData.titles,
-      equipped:     parsedData.equipped,
-      achievements: parsedData.achievements.length,
-      btn1Count: Math.max(prev.btn1Count || 0, parsedData.btn1Count),
-      btn2Count: Math.max(prev.btn2Count || 0, parsedData.btn2Count),
-      rawCode:   parsedData.rawCode,
-      registeredAt: Date.now(),
-    };
-    saveRankingData(ranking);
-    showAlert(alertEl, "success", `✅ 기록 갱신 완료! (${newTotal.toLocaleString()}점)`);
-  } else {
-    ranking.push({
-      name,
-      score1: parsedData.score1,
-      score2: parsedData.score2,
-      totalScore: parsedData.totalScore,
-      titles:       parsedData.titles,
-      equipped:     parsedData.equipped,
-      achievements: parsedData.achievements.length,
-      btn1Count:    parsedData.btn1Count,
-      btn2Count:    parsedData.btn2Count,
-      rawCode:      parsedData.rawCode,
-      registeredAt: Date.now(),
-    });
-    saveRankingData(ranking);
-    showAlert(alertEl, "success", `🎉 '${escHtml(name)}'의 기록이 등록되었습니다!`);
-  }
+    // 기존 기록 확인
+    const key      = safeKey(name);
+    const snap     = await get(ref(db, `rankings/${key}`));
+    const existing = snap.exists() ? snap.val() : null;
 
-  launchConfetti();
-  resetForm();
-  setTimeout(() => switchTabById("ranking"), 1600);
+    if (existing) {
+      const newScore1 = Math.max(existing.score1||0, parsedData.score1||0);
+      const newScore2 = Math.max(existing.score2||0, parsedData.score2||0);
+      const improved  = newScore1>(existing.score1||0) || newScore2>(existing.score2||0);
+
+      if (!improved) {
+        showAlert(alertEl,"info","ℹ️ 이전 기록이 더 높습니다. 기존 기록을 유지합니다.");
+        btn.disabled=false; btn.textContent="🏆 랭킹에 등록"; return;
+      }
+
+      const updated = {
+        name, uid: currentUser.uid,
+        score1: newScore1, score2: newScore2, totalScore: newScore1+newScore2,
+        titles: parsedData.titles, equipped: parsedData.equipped,
+        achievements: parsedData.achievements.length,
+        btn1Count: Math.max(existing.btn1Count||0, parsedData.btn1Count),
+        btn2Count: Math.max(existing.btn2Count||0, parsedData.btn2Count),
+        rawCode: parsedData.rawCode, registeredAt: Date.now()
+      };
+      await saveRankingRecord(updated);
+      showAlert(alertEl,"success",`✅ 기록 갱신! (${(newScore1+newScore2).toLocaleString()}점)`);
+    } else {
+      const record = {
+        name, uid: currentUser.uid,
+        score1: parsedData.score1, score2: parsedData.score2, totalScore: parsedData.totalScore,
+        titles: parsedData.titles, equipped: parsedData.equipped,
+        achievements: parsedData.achievements.length,
+        btn1Count: parsedData.btn1Count, btn2Count: parsedData.btn2Count,
+        rawCode: parsedData.rawCode, registeredAt: Date.now()
+      };
+      await saveRankingRecord(record);
+      showAlert(alertEl,"success",`🎉 '${escHtml(name)}'의 기록이 등록되었습니다!`);
+    }
+
+    launchConfetti();
+    resetForm();
+    setTimeout(() => { switchTabById("ranking"); }, 1600);
+  } catch(e) {
+    console.error("등록 오류:", e);
+    showAlert(alertEl,"error","❌ 등록 중 오류가 발생했습니다.");
+  } finally {
+    btn.disabled=false; btn.textContent="🏆 랭킹에 등록";
+  }
 }
 
 // ─────────────────────────────────────────────────
@@ -1474,27 +1977,27 @@ function registerRecord() {
 // ─────────────────────────────────────────────────
 function setFilter(f, btn) {
   currentFilter = f;
-  document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+  document.querySelectorAll(".filter-btn").forEach(b=>b.classList.remove("active"));
   btn.classList.add("active");
   renderRanking();
 }
 
 function getSortedRanking() {
-  return loadRankingData().sort((a, b) => {
-    if (currentFilter === "map1") return (b.score1||0) - (a.score1||0);
-    if (currentFilter === "map2") return (b.score2||0) - (a.score2||0);
-    return (b.totalScore||0) - (a.totalScore||0);
+  return [...rankingCache].sort((a,b)=>{
+    if (currentFilter==="map1") return (b.score1||0)-(a.score1||0);
+    if (currentFilter==="map2") return (b.score2||0)-(a.score2||0);
+    return (b.totalScore||0)-(a.totalScore||0);
   });
 }
 
 function getDisplayScore(r) {
-  if (currentFilter === "map1") return r.score1 || 0;
-  if (currentFilter === "map2") return r.score2 || 0;
-  return r.totalScore || 0;
+  if (currentFilter==="map1") return r.score1||0;
+  if (currentFilter==="map2") return r.score2||0;
+  return r.totalScore||0;
 }
 
 function getEquippedTitle(r) {
-  if (!r.equipped || !TITLE_CONFIG[r.equipped]) return "";
+  if (!r.equipped||!TITLE_CONFIG[r.equipped]) return "";
   return TITLE_CONFIG[r.equipped].display;
 }
 
@@ -1502,28 +2005,22 @@ function renderRanking() {
   const sorted = getSortedRanking();
   document.getElementById("rankCount").textContent = `총 ${sorted.length}명`;
 
-  const top3El = document.getElementById("top3Container");
-  const listEl = document.getElementById("rankList");
-  const podSec = document.getElementById("podiumSection");
+  const top3El  = document.getElementById("top3Container");
+  const listEl  = document.getElementById("rankList");
+  const podSec  = document.getElementById("podiumSection");
 
-  top3El.innerHTML = "";
-  listEl.innerHTML = "";
+  top3El.innerHTML = ""; listEl.innerHTML = "";
 
   if (sorted.length === 0) {
-    listEl.innerHTML = `
-      <div class="empty-state">
-        <div class="empty-state-icon">🏆</div>
-        <div class="empty-state-text">아직 등록된 기록이 없어요!<br>기록 등록 탭에서 첫 번째 랭커가 되어보세요.</div>
-      </div>`;
-    podSec.style.display = "none";
-    return;
+    listEl.innerHTML = `<div class="empty-state"><div class="empty-state-icon">🏆</div><div class="empty-state-text">아직 등록된 기록이 없어요!<br>기록 등록 탭에서 첫 번째 랭커가 되어보세요.</div></div>`;
+    podSec.style.display = "none"; return;
   }
 
   podSec.style.display = "block";
 
-  // ── 4위 이하 리스트
-  sorted.slice(3).forEach((r, i) => {
-    const rank  = i + 4;
+  // 4위 이하
+  sorted.slice(3).forEach((r,i)=>{
+    const rank  = i+4;
     const score = getDisplayScore(r);
     const title = getEquippedTitle(r);
     const div   = document.createElement("div");
@@ -1532,16 +2029,16 @@ function renderRanking() {
       <div class="rank-num">${rank}</div>
       <div class="rank-info">
         <div class="rank-name">${escHtml(r.name)}</div>
-        ${title ? `<div class="rank-title">🏷️ ${escHtml(title)}</div>` : ''}
+        ${title?`<div class="rank-title">🏷️ ${escHtml(title)}</div>`:''}
         <div class="rank-map-chips">
-          ${r.score1 > 0 ? `<span class="map-score-chip chip-red">🔴 ${r.score1.toLocaleString()}</span>` : ''}
-          ${r.score2 > 0 ? `<span class="map-score-chip chip-green">🟢 ${r.score2.toLocaleString()}</span>` : ''}
+          ${r.score1>0?`<span class="map-score-chip chip-red">🔴 ${r.score1.toLocaleString()}</span>`:''}
+          ${r.score2>0?`<span class="map-score-chip chip-green">🟢 ${r.score2.toLocaleString()}</span>`:''}
         </div>
         <div class="rank-btn-info">🔘 ${r.btn1Count||0}/20 · ${r.btn2Count||0}/27 &nbsp;|&nbsp; 🏅 ${r.achievements||0}개</div>
       </div>
       <div class="rank-score">
-        <div class="rank-score-main">${score > 0 ? score.toLocaleString() : "-"}</div>
-        <div class="rank-score-sub">${currentFilter==="total" ? "종합" : currentFilter==="map1" ? "평지" : "동굴"}</div>
+        <div class="rank-score-main">${score>0?score.toLocaleString():"-"}</div>
+        <div class="rank-score-sub">${currentFilter==="total"?"종합":currentFilter==="map1"?"평지":"동굴"}</div>
       </div>
     `;
     listEl.appendChild(div);
@@ -1554,112 +2051,85 @@ function renderRanking() {
     listEl.appendChild(note);
   }
 
-  // ── TOP 3 포디엄 (맨 아래, 1→2→3 순)
+  // TOP 3 포디엄
   const podiumOrder = [
-    { idx: 0, icon: "🥇", cls: "podium-1", first: true  },
-    { idx: 1, icon: "🥈", cls: "podium-2", first: false },
-    { idx: 2, icon: "🥉", cls: "podium-3", first: false },
+    {idx:0, icon:"🥇", cls:"podium-1", first:true},
+    {idx:1, icon:"🥈", cls:"podium-2", first:false},
+    {idx:2, icon:"🥉", cls:"podium-3", first:false},
   ];
 
-  podiumOrder.forEach(({ idx, icon, cls, first }) => {
-    if (idx >= sorted.length) return;
+  podiumOrder.forEach(({idx,icon,cls,first})=>{
+    if (idx>=sorted.length) return;
     const r     = sorted[idx];
     const score = getDisplayScore(r);
     const title = getEquippedTitle(r);
-
-    // 칭호 뱃지 (최대 4개)
-    const titleBadgesHtml = (r.titles || []).slice(0, 4).map(id => {
-      const cfg = TITLE_CONFIG[id];
+    const p1    = ((r.btn1Count||0)/SECRET_TAGS_COUNT*100).toFixed(0);
+    const p2    = ((r.btn2Count||0)/SECRET_TAGS2_COUNT*100).toFixed(0);
+    const titleBadgesHtml = (r.titles||[]).slice(0,4).map(id=>{
+      const cfg=TITLE_CONFIG[id];
       return `<span class="title-badge ${cfg?.color||'badge-white'}" style="font-size:9px;padding:2px 9px;">${escHtml(cfg?.display||id)}</span>`;
     }).join("");
-
-    // 버튼 진행률
-    const p1 = ((r.btn1Count||0) / SECRET_TAGS_COUNT  * 100).toFixed(0);
-    const p2 = ((r.btn2Count||0) / SECRET_TAGS2_COUNT * 100).toFixed(0);
 
     const div = document.createElement("div");
     div.className = `podium-card ${cls}`;
     div.innerHTML = `
-      ${first ? '<div class="podium-rays"></div>' : ''}
-      ${first ? '<span class="podium-crown">👑</span>' : ''}
+      ${first?'<div class="podium-rays"></div>':''}
+      ${first?'<span class="podium-crown">👑</span>':''}
       <span class="podium-rank-icon">${icon}</span>
       <div class="podium-name">${escHtml(r.name)}</div>
-      <div class="podium-equipped-title">${title ? '✔ ' + escHtml(title) : ''}</div>
-      <div class="podium-score">${score > 0 ? score.toLocaleString() : "-"}</div>
-      <div class="podium-sub">${currentFilter==="total" ? "종합 점수" : currentFilter==="map1" ? "평지 맵" : "동굴 맵"}</div>
-
+      <div class="podium-equipped-title">${title?'✔ '+escHtml(title):''}</div>
+      <div class="podium-score">${score>0?score.toLocaleString():"-"}</div>
+      <div class="podium-sub">${currentFilter==="total"?"종합 점수":currentFilter==="map1"?"평지 맵":"동굴 맵"}</div>
       <div class="rank-map-scores">
-        ${r.score1 > 0 ? `<span class="map-score-chip chip-red">🔴 ${r.score1.toLocaleString()}</span>` : ''}
-        ${r.score2 > 0 ? `<span class="map-score-chip chip-green">🟢 ${r.score2.toLocaleString()}</span>` : ''}
+        ${r.score1>0?`<span class="map-score-chip chip-red">🔴 ${r.score1.toLocaleString()}</span>`:''}
+        ${r.score2>0?`<span class="map-score-chip chip-green">🟢 ${r.score2.toLocaleString()}</span>`:''}
       </div>
-
-      <!-- 칭호 섹션 -->
-      ${titleBadgesHtml ? `
-        <div class="podium-sub-section">
-          <div class="podium-sub-label">🏷️ 칭호</div>
-          <div class="title-badges">${titleBadgesHtml}</div>
-        </div>
-      ` : ''}
-
-      <!-- 버튼 찾기 섹션 -->
+      ${titleBadgesHtml?`<div class="podium-sub-section"><div class="podium-sub-label">🏷️ 칭호</div><div class="title-badges">${titleBadgesHtml}</div></div>`:''}
       <div class="podium-sub-section">
         <div class="podium-sub-label">🔘 버튼 찾기</div>
         <div style="display:flex;flex-direction:column;gap:7px;margin-top:2px;">
           <div>
-            <div style="display:flex;justify-content:space-between;font-size:10px;margin-bottom:4px;">
-              <span>🔴 평지</span><span>${r.btn1Count||0} / 20</span>
-            </div>
-            <div class="progress-bar-wrap">
-              <div class="progress-bar-fill bar-red" style="width:${p1}%"></div>
-            </div>
+            <div style="display:flex;justify-content:space-between;font-size:10px;margin-bottom:4px;"><span>🔴 평지</span><span>${r.btn1Count||0}/20</span></div>
+            <div class="progress-bar-wrap"><div class="progress-bar-fill bar-red" style="width:${p1}%"></div></div>
           </div>
           <div>
-            <div style="display:flex;justify-content:space-between;font-size:10px;margin-bottom:4px;">
-              <span>🟢 동굴</span><span>${r.btn2Count||0} / 27</span>
-            </div>
-            <div class="progress-bar-wrap">
-              <div class="progress-bar-fill bar-green" style="width:${p2}%"></div>
-            </div>
+            <div style="display:flex;justify-content:space-between;font-size:10px;margin-bottom:4px;"><span>🟢 동굴</span><span>${r.btn2Count||0}/27</span></div>
+            <div class="progress-bar-wrap"><div class="progress-bar-fill bar-green" style="width:${p2}%"></div></div>
           </div>
         </div>
       </div>
-
       <div style="font-size:10px;color:var(--text2);margin-top:10px;">🏅 도전과제 ${r.achievements||0}개</div>
     `;
     top3El.appendChild(div);
   });
 }
 
-function deleteRecord(name) {
-  if (!confirm(`'${name}'의 기록을 삭제하시겠습니까?`)) return;
-  saveRankingData(loadRankingData().filter(r => r.name !== name));
-  renderRanking();
-}
-
 // ─────────────────────────────────────────────────
 //  SAVED CODES
 // ─────────────────────────────────────────────────
-function saveCode() {
+async function saveCode() {
   const code  = document.getElementById("saveCodeInput").value.trim();
   const label = document.getElementById("saveLabelInput").value.trim() || "저장된 코드";
   if (!code) { alert("코드를 입력해주세요."); return; }
   if (!parseV2Code(code).ok) { alert("위변조가 감지되었습니다."); return; }
-  const codes = loadSavedCodes();
+  if (!currentUser) { alert("로그인이 필요합니다."); return; }
+
+  const codes = [...savedCodesCache];
   codes.push({ label, code, savedAt: Date.now() });
-  saveSavedCodes(codes);
+  await saveSavedCodesFB(codes);
   document.getElementById("saveCodeInput").value = "";
   document.getElementById("saveLabelInput").value = "";
   renderSavedCodes();
 }
 
 function renderSavedCodes() {
-  const codes = loadSavedCodes();
+  const codes = savedCodesCache;
   const el    = document.getElementById("savedCodesList");
-  if (codes.length === 0) {
-    el.innerHTML = `<div style="text-align:center;color:var(--text2);padding:24px;font-size:13px;">저장된 코드가 없습니다.</div>`;
+  if (!codes || codes.length===0) {
+    el.innerHTML=`<div style="text-align:center;color:var(--text2);padding:24px;font-size:13px;">저장된 코드가 없습니다.</div>`;
     return;
   }
-  el.innerHTML = codes.map((c, i) => `
+  el.innerHTML = codes.map((c,i)=>`
     <div style="background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:12px 14px;margin-bottom:8px;">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:8px;">
         <span style="font-weight:700;font-size:13px;">${escHtml(c.label)}</span>
@@ -1675,16 +2145,20 @@ function renderSavedCodes() {
 }
 
 function useCode(idx) {
-  const codes = loadSavedCodes();
+  const codes = savedCodesCache;
   if (!codes[idx]) return;
   document.getElementById("codeInput").value = codes[idx].code;
-  switchTab('register', document.querySelectorAll(".tab-btn")[1]);
+  switchTabById("register");
+  document.querySelectorAll(".tab-btn")[1].classList.add("active");
+  document.querySelectorAll(".tab-btn")[0].classList.remove("active");
+  document.getElementById("tab-register").classList.add("active");
+  document.getElementById("tab-ranking").classList.remove("active");
 }
 
-function deleteSaved(idx) {
-  const codes = loadSavedCodes();
-  codes.splice(idx, 1);
-  saveSavedCodes(codes);
+async function deleteSaved(idx) {
+  const codes = [...savedCodesCache];
+  codes.splice(idx,1);
+  await saveSavedCodesFB(codes);
   renderSavedCodes();
 }
 
@@ -1692,9 +2166,7 @@ function deleteSaved(idx) {
 //  UTILS
 // ─────────────────────────────────────────────────
 function escHtml(s) {
-  return String(s)
-    .replace(/&/g,"&amp;").replace(/</g,"&lt;")
-    .replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+  return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
 }
 
 function showAlert(el, type, msg) {
@@ -1708,32 +2180,49 @@ function resetForm() {
   parsedData = null;
 }
 
-function confirmReset() {
-  if (!confirm("정말로 모든 랭킹과 저장 코드를 초기화하시겠습니까?\n이 작업은 되돌릴 수 없습니다.")) return;
-  deleteCookie("bridge_ranking");
-  deleteCookie("bridge_saved_codes");
-  renderRanking();
+async function confirmReset() {
+  if (!currentUser) return;
+  if (!confirm("내 저장 코드를 모두 삭제하시겠습니까?\n(랭킹 기록은 유지됩니다)")) return;
+  await saveSavedCodesFB([]);
   renderSavedCodes();
-  alert("초기화 완료!");
+  alert("저장 코드가 초기화되었습니다.");
 }
 
 // ─────────────────────────────────────────────────
-//  INIT
+//  WINDOW GLOBAL BINDINGS (onclick 핸들러용)
+// ─────────────────────────────────────────────────
+window.switchTab      = switchTab;
+window.setFilter      = setFilter;
+window.parseCode      = parseCode;
+window.registerRecord = registerRecord;
+window.resetForm      = resetForm;
+window.saveCode       = saveCode;
+window.useCode        = useCode;
+window.deleteSaved    = deleteSaved;
+window.confirmReset   = confirmReset;
+window.logoutUser     = logoutUser;
+
+// ─────────────────────────────────────────────────
+//  LOGIN BUTTON EVENTS
+// ─────────────────────────────────────────────────
+document.getElementById("googleLoginBtn").addEventListener("click", handleGoogleLogin);
+document.getElementById("emailAuthBtn").addEventListener("click", handleEmailAuth);
+document.getElementById("toggleModeBtn").addEventListener("click", () => setRegisterMode(!isRegisterMode));
+
+// Enter 키
+document.getElementById("loginPassword").addEventListener("keydown", e => {
+  if (e.key==="Enter") handleEmailAuth();
+});
+
+// ─────────────────────────────────────────────────
+//  MAIN INPUT EVENTS
 // ─────────────────────────────────────────────────
 document.addEventListener("DOMContentLoaded", () => {
-  renderRanking();
-  renderSavedCodes();
-
-  // 저장된 닉네임 복원
-  const savedNick = loadNickname();
-  if (savedNick) lockNicknameInput(savedNick);
-
-  // Enter 키로 분석
   document.getElementById("nameInput").addEventListener("keydown", e => {
-    if (e.key === "Enter") parseCode();
+    if (e.key==="Enter") parseCode();
   });
   document.getElementById("codeInput").addEventListener("keydown", e => {
-    if (e.key === "Enter" && e.ctrlKey) parseCode();
+    if (e.key==="Enter" && e.ctrlKey) parseCode();
   });
 });
 </script>
